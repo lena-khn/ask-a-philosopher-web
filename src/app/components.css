@@ -1,0 +1,55 @@
+/* ───── Book cover (sizes in cqw so the cover scales like a printed object) ───── */
+.cover {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 132 / 202;
+  width: 100%;
+  border-radius: 3px 6px 6px 3px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -16px rgba(0, 0, 0, 0.8), 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+  isolation: isolate;
+}
+.cover-img { position: absolute; inset: 0; }
+.cover-img img, .cover-plate img { width: 100%; height: 100%; object-fit: cover; }
+.cover-full-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.82) 100%); }
+.cover-author {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 5.4cqw;
+  letter-spacing: 0.15em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cover-author.top { position: absolute; top: 7cqw; left: 6cqw; right: 6cqw; color: #f4ecdd; }
+.cover-title {
+  font-family: var(--serif);
+  font-size: calc(12.5cqw * var(--fit));
+  line-height: 1.08;
+  text-align: center;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cover--full .cover-title { position: absolute; left: 7cqw; right: 7cqw; bottom: 13cqw; color: #fff; font-size: calc(13.5cqw * var(--fit)); }
+.cover-vol { font-family: var(--sans); font-size: 4.6cqw; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; opacity: 0.75; margin-top: 2cqw; }
+.cover-vol.light { position: absolute; left: 0; right: 0; bottom: 6cqw; color: #f4ecdd; }
+.panel-img { bottom: auto; height: 57%; }
+.cover-panel { position: absolute; left: 0; right: 0; bottom: 0; height: 43%; padding: 7cqw 8cqw 8cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqw; background: var(--paper); }
+.cover-rule { position: absolute; top: 0; left: 0; right: 0; height: 2.4cqw; background: var(--accent); }
+.cover-panel .cover-author { color: var(--accent); width: 100%; }
+.cover-frame { position: absolute; inset: 0; padding: 9cqw 9cqw 10cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 5cqw; }
+.cover-frame::before { content: ''; position: absolute; inset: 4cqw; border: 0.8cqw solid var(--accent); opacity: 0.55; pointer-events: none; }
+.cover-frame .cover-author { color: var(--accent); width: 100%; }
+.cover-plate { width: 100%; flex: 1; min-height: 0; border: 1.4cqw solid var(--ink); box-shadow: 0 0 0 0.8cqw var(--paper), 0 0 0 1.4cqw var(--accent); overflow: hidden; }
+.cover-motif { width: 62%; aspect-ratio: 1; flex: none; }
+.cover-gloss { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, 0.14) 100%); }
+.cover-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 8cqw; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.38) 0%, rgba(255, 255, 255, 0.18) 35%, rgba(0, 0, 0, 0.26) 60%, rgba(0, 0, 0, 0) 100%); }
+.cover-link { display: block; transition: transform 0.6s var(--ease); }
+.cover-link:hover { transform: translateY(-8px) rotate(-1deg); }
+.cover-link:hover .cover { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 34px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(214, 170, 90, 0.35); }

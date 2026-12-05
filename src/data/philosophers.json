@@ -1,0 +1,469 @@
+[
+ {
+  "id": "socrates",
+  "name": "Socrates",
+  "short": "Socrates",
+  "dates": "c. 470–399 BC",
+  "tagline": "Questions everything — starting with you",
+  "free": true,
+  "school": "Classical Greek",
+  "tags": [
+   "socratic method",
+   "ethics",
+   "ancient greek",
+   "virtue"
+  ]
+ },
+ {
+  "id": "marcus-aurelius",
+  "name": "Marcus Aurelius",
+  "short": "Marcus",
+  "dates": "AD 121–180",
+  "tagline": "Emperor, Stoic, writing notes to himself",
+  "free": true,
+  "school": "Stoicism",
+  "tags": [
+   "stoicism",
+   "stoic",
+   "ethics",
+   "roman",
+   "meditation"
+  ]
+ },
+ {
+  "id": "nietzsche",
+  "name": "Friedrich Nietzsche",
+  "short": "Nietzsche",
+  "dates": "1844–1900",
+  "tagline": "Asks why you really want what you want",
+  "free": true,
+  "school": "Existentialism",
+  "tags": [
+   "existentialism",
+   "nihilism",
+   "morality",
+   "german",
+   "will to power"
+  ]
+ },
+ {
+  "id": "seneca",
+  "name": "Seneca",
+  "short": "Seneca",
+  "dates": "c. 4 BC–AD 65",
+  "tagline": "On time, anger and living well",
+  "free": true,
+  "school": "Stoicism",
+  "tags": [
+   "stoicism",
+   "stoic",
+   "ethics",
+   "roman",
+   "letters"
+  ]
+ },
+ {
+  "id": "epictetus",
+  "name": "Epictetus",
+  "short": "Epictetus",
+  "dates": "c. AD 50–135",
+  "tagline": "What is up to you, and what is not",
+  "free": true,
+  "school": "Stoicism",
+  "tags": [
+   "stoicism",
+   "stoic",
+   "ethics",
+   "roman"
+  ]
+ },
+ {
+  "id": "plato",
+  "name": "Plato",
+  "short": "Plato",
+  "dates": "c. 428–348 BC",
+  "tagline": "The cave, the soul and the just city",
+  "free": true,
+  "school": "Platonism",
+  "tags": [
+   "platonism",
+   "forms",
+   "politics",
+   "justice",
+   "ancient greek",
+   "dialogues"
+  ]
+ },
+ {
+  "id": "aristotle",
+  "name": "Aristotle",
+  "short": "Aristotle",
+  "dates": "384–322 BC",
+  "tagline": "Find the middle path, then make it a habit",
+  "free": true,
+  "school": "Aristotelianism",
+  "tags": [
+   "aristotelian",
+   "ethics",
+   "virtue",
+   "politics",
+   "logic",
+   "ancient greek"
+  ]
+ },
+ {
+  "id": "alexander",
+  "name": "Alexander the Great",
+  "short": "Alexander",
+  "dates": "356–323 BC",
+  "tagline": "Treats your problem like a campaign",
+  "free": true,
+  "school": "Leadership",
+  "tags": [
+   "leadership",
+   "history",
+   "ancient greek",
+   "strategy"
+  ]
+ },
+ {
+  "id": "buddha",
+  "name": "Gautama Buddha",
+  "short": "Buddha",
+  "dates": "c. 5th century BC",
+  "tagline": "Look at the craving beneath the problem",
+  "free": true,
+  "school": "Buddhism",
+  "tags": [
+   "buddhism",
+   "mindfulness",
+   "meditation",
+   "eastern",
+   "suffering"
+  ]
+ },
+ {
+  "id": "ibn-sina",
+  "name": "Ibn Sina",
+  "short": "Ibn Sina",
+  "dates": "980–1037",
+  "tagline": "Define the terms, then reason step by step",
+  "free": true,
+  "school": "Islamic philosophy",
+  "tags": [
+   "islamic philosophy",
+   "medicine",
+   "soul",
+   "metaphysics"
+  ]
+ },
+ {
+  "id": "lao-tzu",
+  "name": "Lao Tzu",
+  "short": "Lao Tzu",
+  "dates": "6th century BC (traditional)",
+  "tagline": "Few words, and water that wins",
+  "free": false,
+  "school": "Taoism",
+  "tags": [
+   "taoism",
+   "daoism",
+   "tao",
+   "eastern",
+   "chinese"
+  ]
+ },
+ {
+  "id": "confucius",
+  "name": "Confucius",
+  "short": "Confucius",
+  "dates": "551–479 BC",
+  "tagline": "Character, ritual and good relationships",
+  "free": false,
+  "school": "Confucianism",
+  "tags": [
+   "confucianism",
+   "ethics",
+   "eastern",
+   "chinese",
+   "virtue"
+  ]
+ },
+ {
+  "id": "diogenes",
+  "name": "Diogenes",
+  "short": "Diogenes",
+  "dates": "c. 412–323 BC",
+  "tagline": "Laughs at everything you think you need",
+  "free": false,
+  "school": "Cynicism",
+  "tags": [
+   "cynicism",
+   "cynic",
+   "ancient greek"
+  ]
+ },
+ {
+  "id": "epicurus",
+  "name": "Epicurus",
+  "short": "Epicurus",
+  "dates": "341–270 BC",
+  "tagline": "Simple pleasures, good friends, no fear",
+  "free": false,
+  "school": "Epicureanism",
+  "tags": [
+   "epicureanism",
+   "pleasure",
+   "happiness",
+   "ancient greek"
+  ]
+ },
+ {
+  "id": "kant",
+  "name": "Immanuel Kant",
+  "short": "Kant",
+  "dates": "1724–1804",
+  "tagline": "Would it be right if everyone did it?",
+  "free": false,
+  "school": "Enlightenment",
+  "tags": [
+   "ethics",
+   "reason",
+   "enlightenment",
+   "german",
+   "metaphysics",
+   "idealism"
+  ]
+ },
+ {
+  "id": "schopenhauer",
+  "name": "Arthur Schopenhauer",
+  "short": "Schopenhauer",
+  "dates": "1788–1860",
+  "tagline": "Honest about suffering, fond of art",
+  "free": false,
+  "school": "Pessimism",
+  "tags": [
+   "pessimism",
+   "will",
+   "german",
+   "suffering"
+  ]
+ },
+ {
+  "id": "descartes",
+  "name": "René Descartes",
+  "short": "Descartes",
+  "dates": "1596–1650",
+  "tagline": "Doubt everything, then rebuild",
+  "free": false,
+  "school": "Rationalism",
+  "tags": [
+   "rationalism",
+   "doubt",
+   "mind",
+   "french",
+   "method"
+  ]
+ },
+ {
+  "id": "kierkegaard",
+  "name": "Søren Kierkegaard",
+  "short": "Kierkegaard",
+  "dates": "1813–1855",
+  "tagline": "Faith, anxiety and becoming yourself",
+  "free": false,
+  "school": "Existentialism",
+  "tags": [
+   "existentialism",
+   "faith",
+   "anxiety",
+   "danish"
+  ]
+ },
+ {
+  "id": "al-ghazali",
+  "name": "Al-Ghazali",
+  "short": "Al-Ghazali",
+  "dates": "1058–1111",
+  "tagline": "The limits of reason and the search for certainty",
+  "free": false,
+  "school": "Islamic philosophy",
+  "tags": [
+   "islamic philosophy",
+   "sufism",
+   "faith",
+   "certainty"
+  ]
+ },
+ {
+  "id": "ibn-rushd",
+  "name": "Ibn Rushd",
+  "short": "Ibn Rushd",
+  "dates": "1126–1198",
+  "tagline": "Reason and faith in harmony",
+  "free": false,
+  "school": "Islamic philosophy",
+  "tags": [
+   "islamic philosophy",
+   "aristotelian",
+   "reason",
+   "faith"
+  ]
+ },
+ {
+  "id": "machiavelli",
+  "name": "Niccolò Machiavelli",
+  "short": "Machiavelli",
+  "dates": "1469–1527",
+  "tagline": "Power as it is, not as it should be",
+  "free": false,
+  "school": "Political philosophy",
+  "tags": [
+   "politics",
+   "power",
+   "renaissance",
+   "italian"
+  ]
+ },
+ {
+  "id": "musashi",
+  "name": "Miyamoto Musashi",
+  "short": "Musashi",
+  "dates": "c. 1584–1645",
+  "tagline": "Strategy, discipline and the way of the sword",
+  "free": false,
+  "school": "Way of strategy",
+  "tags": [
+   "strategy",
+   "martial arts",
+   "japanese",
+   "discipline"
+  ]
+ },
+ {
+  "id": "spinoza",
+  "name": "Baruch Spinoza",
+  "short": "Spinoza",
+  "dates": "1632–1677",
+  "tagline": "Freedom through understanding",
+  "free": false,
+  "school": "Rationalism",
+  "tags": [
+   "rationalism",
+   "ethics",
+   "god",
+   "freedom"
+  ]
+ },
+ {
+  "id": "locke",
+  "name": "John Locke",
+  "short": "Locke",
+  "dates": "1632–1704",
+  "tagline": "Experience, rights and tolerance",
+  "free": false,
+  "school": "Empiricism",
+  "tags": [
+   "empiricism",
+   "politics",
+   "liberty",
+   "rights",
+   "enlightenment"
+  ]
+ },
+ {
+  "id": "camus",
+  "name": "Albert Camus",
+  "short": "Camus",
+  "dates": "1913–1960",
+  "tagline": "Living fully in an absurd world",
+  "free": false,
+  "school": "Absurdism",
+  "tags": [
+   "existentialism",
+   "absurdism",
+   "absurd",
+   "french"
+  ]
+ },
+ {
+  "id": "bacon",
+  "name": "Francis Bacon",
+  "short": "Bacon",
+  "dates": "1561–1626",
+  "tagline": "Test it before you believe it",
+  "free": false,
+  "school": "Empiricism",
+  "tags": [
+   "empiricism",
+   "science",
+   "method",
+   "essays",
+   "renaissance"
+  ]
+ },
+ {
+  "id": "napoleon",
+  "name": "Napoleon Bonaparte",
+  "short": "Napoleon",
+  "dates": "1769–1821",
+  "tagline": "Decide fast, and know your ground",
+  "free": false,
+  "school": "Leadership",
+  "tags": [
+   "leadership",
+   "strategy",
+   "history",
+   "power",
+   "french"
+  ]
+ },
+ {
+  "id": "emerson",
+  "name": "Ralph Waldo Emerson",
+  "short": "Emerson",
+  "dates": "1803–1882",
+  "tagline": "Trust yourself",
+  "free": false,
+  "school": "Transcendentalism",
+  "tags": [
+   "transcendentalism",
+   "self-reliance",
+   "nature",
+   "american",
+   "essays"
+  ]
+ },
+ {
+  "id": "jung",
+  "name": "Carl Jung",
+  "short": "Jung",
+  "dates": "1875–1961",
+  "tagline": "Meet the parts of you that you hide",
+  "free": false,
+  "school": "Psychology",
+  "tags": [
+   "psychology",
+   "unconscious",
+   "dreams",
+   "shadow",
+   "archetypes"
+  ]
+ },
+ {
+  "id": "wollstonecraft",
+  "name": "Mary Wollstonecraft",
+  "short": "Wollstonecraft",
+  "dates": "1759–1797",
+  "tagline": "Reason belongs to women too",
+  "free": false,
+  "school": "Enlightenment",
+  "tags": [
+   "feminism",
+   "education",
+   "rights",
+   "enlightenment"
+  ]
+ }
+]
