@@ -140,38 +140,48 @@
 .ai-c { background: #c5c5c5; }
 .unsure-c { background: var(--danger); }
 
-/* Grounded: text on the left; on the right one iPhone standing in a drawn classical arch
-   (hairlines and light only, no painting: the thinker showcase below already has one). */
-.gr { --pw: clamp(240px, 19vw, 280px); position: relative; display: grid; grid-template-columns: 55% 45%; min-height: calc(var(--pw) * 2.155 + 170px); border-radius: 28px; overflow: hidden; overflow: clip; isolation: isolate; background: radial-gradient(ellipse 50% 70% at 78% 60%, rgba(220, 192, 142, 0.1), transparent 70%), linear-gradient(135deg, #15130f 0%, #0c0b0a 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
-.gr-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(40px, 5vw, 76px); }
+/* Grounded (owner ref: Flowty 3D scroll): one dark panel, the phone turning to face you in the
+   middle, a small note top left, the four answer types top right, a large line bottom left. */
+.gr { --pw: clamp(240px, 19vw, 280px); position: relative; min-height: calc(var(--pw) * 2.155 + 220px); border-radius: 28px; overflow: hidden; overflow: clip; isolation: isolate; background: radial-gradient(ellipse 38% 55% at 64% 52%, rgba(220, 192, 142, 0.16), transparent 70%), radial-gradient(ellipse 30% 45% at 80% 70%, rgba(150, 140, 200, 0.1), transparent 70%), linear-gradient(135deg, #131210 0%, #0a0a0a 65%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.gr-tl { position: absolute; left: clamp(28px, 4vw, 56px); top: clamp(28px, 4vw, 52px); max-width: 300px; z-index: 2; }
 .gr-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-2); }
 .gr-eyebrow b { color: var(--gold); font-weight: 400; }
-.gr-title { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.6vw, 56px); line-height: 1.06; letter-spacing: -0.02em; color: #f4eee4; margin: 22px 0 0; max-width: 15ch; }
-.gr-title span { color: #8f897f; }
-.gr-lede { font-size: 15px; line-height: 1.65; color: var(--text-2); max-width: 44ch; margin: 22px 0 0; }
-.gr-list { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; width: 100%; max-width: 560px; }
-.gr-list li { display: flex; gap: 12px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.gr-list i { flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; }
-.gr-list b { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
-.gr-list span { display: block; font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
-.gr-cta { margin-top: 30px; }
-/* The arch: two hairline doorways, a keystone star and a floor line, lit from inside. */
-.gr-arch { position: relative; }
-.gr-arch-o, .gr-arch-i { position: absolute; left: 50%; bottom: 0; translate: -50% 0; border: 1px solid rgba(220, 192, 142, 0.32); border-bottom: 0; border-radius: 999px 999px 0 0; }
-.gr-arch-o { width: calc(var(--pw) * 1.62); height: calc(var(--pw) * 2.155 + 120px); }
-.gr-arch-i { width: calc(var(--pw) * 1.42); height: calc(var(--pw) * 2.155 + 90px); border-color: rgba(220, 192, 142, 0.14); background: radial-gradient(ellipse 60% 45% at 50% 30%, rgba(220, 192, 142, 0.13), transparent 75%), linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)); }
-.gr-key { position: absolute; left: 50%; bottom: calc(var(--pw) * 2.155 + 120px); translate: -50% 50%; padding: 0 10px; font-size: 14px; line-height: 1; color: var(--gold); background: #13110e; }
-.gr-floor { position: absolute; left: 6%; right: 6%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(220, 192, 142, 0.4), transparent); }
-.gr-phone { position: absolute; z-index: 3; left: 77.5%; bottom: 34px; translate: -50% 0; }
-.gr-phone .iphone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 0 0 2px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.9), 0 50px 90px -30px rgba(0, 0, 0, 0.95), 0 0 140px -30px rgba(220, 192, 142, 0.3); }
+.gr-lede { font-size: 14px; line-height: 1.6; color: var(--text-2); margin: 14px 0 0; }
+.gr-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; height: 38px; padding: 0 16px; border-radius: 99px; font-size: 13px; font-weight: 600; color: #0b0b0b; background: #f4eee4; transition: background 0.3s; }
+.gr-btn:hover { background: var(--gold); }
+.gr-card { position: absolute; right: clamp(28px, 4vw, 56px); top: clamp(28px, 4vw, 52px); z-index: 2; width: 250px; list-style: none; margin: 0; padding: 6px 18px; border-radius: 18px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.gr-card li { display: flex; gap: 11px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.gr-card li:first-child { border-top: 0; }
+.gr-card i { flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 6px; }
+.gr-card b { display: block; font-size: 13px; font-weight: 600; color: var(--text); }
+.gr-card span { display: block; font-size: 12px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+.gr-phone { position: absolute; z-index: 3; left: 58%; top: 50%; translate: -50% -50%; }
+.gr-title { position: absolute; z-index: 1; left: clamp(28px, 4vw, 56px); bottom: clamp(26px, 3.5vw, 48px); margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6.4vw, 104px); line-height: 0.98; letter-spacing: -0.03em; color: #f4eee4; }
+.gr-title em { font-style: italic; color: var(--gold); }
+/* The turning phone */
+.turn { perspective: 1500px; }
+.turn-card { position: relative; transform-style: preserve-3d; will-change: transform; }
+.turn-front { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.turn-back { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: calc(var(--pw) * 0.165); background: radial-gradient(ellipse 80% 60% at 30% 20%, rgba(255, 255, 255, 0.07), transparent 60%), linear-gradient(150deg, #2b2a2e 0%, #18171a 45%, #0f0f11 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), inset 0 0 0 calc(var(--pw) * 0.03) #3a393e, 0 60px 110px -40px rgba(0, 0, 0, 0.95); }
+.turn-cam { position: absolute; left: 7%; top: 3.5%; width: 44%; aspect-ratio: 1; border-radius: 26%; background: linear-gradient(150deg, #2f2e33, #1a191c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 14px rgba(0, 0, 0, 0.5); }
+.turn-cam i { position: absolute; width: 40%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #1b2230 0 22%, #07080a 30% 58%, #2d2d31 64%, #0c0c0d 74%); box-shadow: 0 0 0 2px #232226; }
+.turn-cam i:nth-child(1) { left: 7%; top: 7%; }
+.turn-cam i:nth-child(2) { left: 7%; bottom: 7%; }
+.turn-cam i:nth-child(3) { right: 7%; top: 30%; }
+.turn-cam b { position: absolute; right: 16%; top: 10%; width: 11%; aspect-ratio: 1; border-radius: 50%; background: #e9e2cf; opacity: 0.7; }
+.turn-logo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 18%; opacity: 0.55; }
+.turn-logo img { width: 100%; height: auto; display: block; }
 @media (max-width: 1100px) {
-  .gr-list { grid-template-columns: 1fr; }
+  .gr-phone { left: 52%; }
+  .gr-card { width: 220px; }
 }
 @media (max-width: 860px) {
-  .gr { --pw: min(60vw, 250px); display: flex; flex-direction: column; min-height: 0; border-radius: 22px; background: radial-gradient(ellipse 80% 40% at 50% 22%, rgba(220, 192, 142, 0.1), transparent 70%), linear-gradient(160deg, #15130f 0%, #0c0b0a 70%); }
-  .gr-arch { order: 1; height: calc(var(--pw) * 2.155 + 150px); }
-  .gr-phone { left: 50%; top: 82px; bottom: auto; }
-  .gr-text { order: 2; padding: 40px 24px 44px; }
+  .gr { --pw: min(62vw, 250px); display: flex; flex-direction: column; min-height: 0; padding: 30px 22px 34px; border-radius: 22px; background: radial-gradient(ellipse 70% 30% at 50% 45%, rgba(220, 192, 142, 0.16), transparent 70%), linear-gradient(160deg, #131210 0%, #0a0a0a 65%); }
+  .gr-tl, .gr-card, .gr-phone, .gr-title { position: relative; left: auto; right: auto; top: auto; bottom: auto; translate: none; }
+  .gr-tl { max-width: none; }
+  .gr-phone { align-self: center; margin: 40px 0 30px; }
+  .gr-title { font-size: clamp(44px, 13vw, 64px); }
+  .gr-card { order: 5; width: auto; margin-top: 28px; }
 }
 
 /* iPhone frame */

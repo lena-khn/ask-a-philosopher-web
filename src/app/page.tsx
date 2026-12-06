@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { DailyScreen, ReaderScreen } from '@/components/home/AppScreens';
 import ChatDemo from '@/components/home/ChatDemo';
 import Iphone from '@/components/Iphone';
+import PhoneTurn from '@/components/home/PhoneTurn';
 import Features from '@/components/home/Features';
 import Hero, { type HeroSlide } from '@/components/home/Hero';
 import QuoteScrub from '@/components/home/QuoteScrub';
@@ -77,44 +78,38 @@ export default function Home() {
       <section className="section" id="grounded">
         <div className="container">
           <div className="gr" data-reveal="scale">
-            <div className="gr-text">
-              <span className="gr-eyebrow" data-reveal="fade">
+            <div className="gr-tl">
+              <span className="gr-eyebrow">
                 <b>✦</b> Our promise
               </span>
-              <h2 className="gr-title" data-reveal="up">
-                Every answer, grounded <span>in what they actually wrote.</span>
-              </h2>
-              <p className="gr-lede" data-reveal="up">
-                Not a chatbot in a toga. Each reply is built from the thinker’s own books, and every line tells you where it came from.
-              </p>
-              <ul className="gr-list" data-stagger="">
-                {GROUNDS.map((g) => (
-                  <li key={g.name}>
-                    <i className={g.c} />
-                    <div>
-                      <b>{g.name}</b>
-                      <span>{g.text}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/download" className="hx-oval gr-cta" data-reveal="fade">
-                Join the waitlist
+              <p className="gr-lede">Every answer is built from what they actually wrote, and every line tells you where it came from.</p>
+              <Link href="/download" className="gr-btn">
+                Join the waitlist <IconArrow />
               </Link>
             </div>
-            <div className="gr-arch" aria-hidden="true">
-              <span className="gr-arch-o" />
-              <span className="gr-arch-i" />
-              <span className="gr-key">✦</span>
-              <span className="gr-floor" />
-            </div>
+            <ul className="gr-card" data-stagger="">
+              {GROUNDS.map((g) => (
+                <li key={g.name}>
+                  <i className={g.c} />
+                  <div>
+                    <b>{g.name}</b>
+                    <span>{g.text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
             <div className="gr-phone">
-              <div data-speed="-0.12">
+              <PhoneTurn>
                 <Iphone label="A chat with Marcus Aurelius in the app">
                   <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
                 </Iphone>
-              </div>
+              </PhoneTurn>
             </div>
+            <h2 className="gr-title">
+              Grounded in
+              <br />
+              <em>their own words.</em>
+            </h2>
           </div>
         </div>
       </section>
