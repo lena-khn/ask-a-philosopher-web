@@ -36,7 +36,7 @@ export default function Footer() {
       </p>
 
       <div className="ft-crowd" aria-hidden="true">
-        <img src="/art/footer-banquet.webp" alt="" width={2000} height={541} loading="lazy" decoding="async" />
+        <img src="/art/footer-banquet.webp" alt="" width={1431} height={365} loading="lazy" decoding="async" />
       </div>
 
       <p className="ft-legal">
