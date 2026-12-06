@@ -13,13 +13,9 @@ export const NAV = [
   { href: '/contact', label: 'Support' },
 ];
 
-export function LogoMark({ size = 18 }: { size?: number }) {
-  // A column capital inside a ring — the app's classical motif, drawn in one stroke weight.
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M5 7.5h14M6.5 7.5c-1.6 0-1.6-2.6 0-2.6M17.5 7.5c1.6 0 1.6-2.6 0-2.6M6 4.9h12M8 7.5v10M12 7.5v10M16 7.5v10M6 17.5h12M4.5 20h15" />
-    </svg>
-  );
+export function LogoMark() {
+  // The app's own mark (philosopher's head with laurel), from the app's splash icon.
+  return <img src="/logo-mark.png" alt="" width={192} height={240} />;
 }
 
 export default function Header() {
