@@ -13,6 +13,10 @@ import { Split } from '@/components/Split';
 import { BOOKS, DAILY, ORDERED, PHILOSOPHERS, STATS, booksBy, philosopher, portrait, profile, shortTitle } from '@/lib/data';
 import { FREE_FEATURES, PREMIUM_FEATURES, PRICES } from '@/lib/pricing';
 
+const HERO_ART: Record<string, { art: string; credit: string }> = {
+  'marcus-aurelius': { art: 'horatii', credit: 'Jacques-Louis David, Oath of the Horatii, 1784' },
+};
+
 export default function Home() {
   const free = ORDERED.filter((p) => p.free);
   const marcus = DAILY.find((d) => d.cite.startsWith('Meditations II.1'))!;
@@ -41,7 +45,9 @@ export default function Home() {
   // Hero slides: free thinkers whose paintings hold up full screen.
   const slides: HeroSlide[] = ['socrates', 'plato', 'marcus-aurelius', 'nietzsche', 'epictetus'].map((id) => {
     const pr = profile(id)!;
-    return { id, name: ORDERED.find((p) => p.id === id)!.short, art: `/art/hero/${pr.art}.jpg`, credit: pr.artCredit ?? '', pos: id === 'nietzsche' || id === 'epictetus' ? '50% 28%' : undefined };
+    // Hero-only painting choices; the philosopher pages keep their own art.
+    const own = HERO_ART[id] ?? { art: pr.art!, credit: pr.artCredit ?? '' };
+    return { id, name: ORDERED.find((p) => p.id === id)!.short, art: `/art/hero/${own.art}.jpg`, credit: own.credit, pos: id === 'nietzsche' || id === 'epictetus' ? '50% 28%' : undefined };
   });
 
   return (
