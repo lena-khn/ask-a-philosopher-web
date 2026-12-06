@@ -102,9 +102,11 @@ export default function Home() {
                 Join the waitlist
               </Link>
             </div>
-            <div className="gr-media">
-              <img src="/art/rembrandt-aristotle.jpg" alt="" loading="lazy" data-zoom="" />
-              <span className="credit gr-credit">Rembrandt, Aristotle with a Bust of Homer, 1653</span>
+            <div className="gr-arch" aria-hidden="true">
+              <span className="gr-arch-o" />
+              <span className="gr-arch-i" />
+              <span className="gr-key">✦</span>
+              <span className="gr-floor" />
             </div>
             <div className="gr-phone">
               <div data-speed="-0.12">
