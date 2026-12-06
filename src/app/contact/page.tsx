@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import Faq from '@/components/Faq';
 import { ContactForm } from '@/components/Forms';
 import { IconBook, IconChat, IconLock } from '@/components/Icons';
-import PageHero from '@/components/PageHero';
 import { Split } from '@/components/Split';
 
 export const metadata: Metadata = {
@@ -12,63 +10,78 @@ export const metadata: Metadata = {
   description: 'Help with Ask a Philosopher: accounts, billing, your data, historical accuracy and more.',
 };
 
+const TOPICS_CARDS = [
+  { href: '#faq', icon: <IconChat />, title: 'Using the app', text: 'Chats, the reader, the Socratic Mentor, debates and your Notebook.', cta: 'Read the FAQ' },
+  { href: '/privacy', icon: <IconLock size={20} />, title: 'Your data', text: 'Export or delete everything any time in Settings → Your data.', cta: 'Privacy Policy' },
+  { href: '#message', icon: <IconBook />, title: 'Report an inaccuracy', text: 'Found a quotation that doesn’t match its source? Accuracy is our first rule.', cta: 'Tell us' },
+];
+
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="Contact & Support" title="How can we *help?*" lead="Questions, bugs, a quotation you think is wrong — we read every message." art="pericles" />
-
-      <section className="section" style={{ paddingTop: 10 }}>
+      {/* Owner ref: Rainmaker — one painting in a rounded frame, a large line bottom left, a note and button bottom right */}
+      <section className="sp-hero">
         <div className="container">
-          <div className="support-grid" data-stagger="">
-            <a href="#faq" className="card">
-              <span className="ic">
-                <IconChat />
-              </span>
-              <h3 className="h3" style={{ fontSize: 24 }}>
-                Using the app
-              </h3>
-              <p className="body small" style={{ margin: 0 }}>
-                Chats, the reader, the Socratic Mentor, debates and your Notebook.
-              </p>
-            </a>
-            <Link href="/privacy" className="card">
-              <span className="ic">
-                <IconLock size={20} />
-              </span>
-              <h3 className="h3" style={{ fontSize: 24 }}>
-                Your data
-              </h3>
-              <p className="body small" style={{ margin: 0 }}>
-                Export or delete everything any time in Settings → Your data.
-              </p>
-            </Link>
-            <a href="#message" className="card">
-              <span className="ic">
-                <IconBook />
-              </span>
-              <h3 className="h3" style={{ fontSize: 24 }}>
-                Report an inaccuracy
-              </h3>
-              <p className="body small" style={{ margin: 0 }}>
-                Found a quotation that doesn’t match its source? Tell us — accuracy is our first rule.
-              </p>
-            </a>
+          <div className="sp-frame">
+            <img src="/art/hero/oxbow.jpg" alt="" fetchPriority="high" data-zoom="" />
+            <div className="sp-shade" aria-hidden="true" />
+            <span className="sp-kicker">Contact &amp; Support</span>
+            <Split as="h1" className="sp-title" text="How can we *help?*" now delay={0.1} />
+            <div className="sp-side" data-reveal="up" data-now="" data-delay="0.4">
+              <p>Questions, bugs, or a quotation you think is wrong. We read every message.</p>
+              <a href="#message" className="sp-btn">
+                Send a message <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <span className="credit sp-credit">Thomas Cole, The Oxbow, 1836</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 'clamp(40px, 6vw, 80px)' }}>
+        <div className="container">
+          <div className="sp-topics" data-stagger="">
+            {TOPICS_CARDS.map((t, i) => (
+              <a key={t.title} href={t.href} className="sp-topic">
+                <span className="sp-no">{['I', 'II', 'III'][i]}</span>
+                <span className="ic">{t.icon}</span>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                <span className="sp-go">
+                  {t.cta} <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="section" style={{ paddingTop: 0 }} id="message">
-        <div className="container pp-grid">
+        <div className="container sp-msg">
           <div>
-            <span className="eyebrow" data-reveal="fade">
-              Write to us
+            <span className="gr-eyebrow" data-reveal="fade">
+              <b>✦</b> Write to us
             </span>
-            <Split as="h2" className="h2" text="Send a message" />
-            <p className="lead" data-reveal="up" style={{ marginTop: 20 }}>
+            <Split as="h2" className="gx-title sp-h2" text="Send a *message.*" />
+            <p className="gx-lede" data-reveal="up">
               Tell us what you were doing and what you expected. For billing questions, include the email on your Google Play account.
             </p>
+            <ul className="sp-tips" data-stagger="">
+              <li>
+                <i className="quote-c" />
+                Reporting a quotation? Name the book and the line, and we’ll check it against the source.
+              </li>
+              <li>
+                <i className="doc-c" />
+                For a bug, say which screen you were on and what happened.
+              </li>
+              <li>
+                <i className="ai-c" />
+                We usually reply within a few working days.
+              </li>
+            </ul>
           </div>
-          <div data-reveal="up">
+          <div className="sp-form" data-reveal="up">
             <ContactForm />
           </div>
         </div>
@@ -76,10 +89,10 @@ export default function ContactPage() {
 
       <section className="section" style={{ paddingTop: 0 }} id="faq">
         <div className="container" style={{ maxWidth: 980 }}>
-          <span className="eyebrow" data-reveal="fade">
-            FAQ
+          <span className="gr-eyebrow" data-reveal="fade">
+            <b>✦</b> FAQ
           </span>
-          <Split as="h2" className="h2" text="Frequently asked" />
+          <Split as="h2" className="gx-title sp-h2" text="Frequently *asked.*" />
           <div style={{ marginTop: 30 }}>
             <Faq
               items={[

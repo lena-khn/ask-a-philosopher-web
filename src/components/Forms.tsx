@@ -52,7 +52,9 @@ export function ContactForm() {
       <Honeypot />
       <div className="row2">
         <label className="field">
-          Name <span className="muted">(optional)</span>
+          <span>
+            Name <span className="muted">(optional)</span>
+          </span>
           <input className="input" name="name" autoComplete="name" maxLength={80} />
         </label>
         <label className="field">

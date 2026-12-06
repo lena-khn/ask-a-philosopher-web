@@ -9,13 +9,13 @@ import Features from '@/components/home/Features';
 import Hero, { type HeroSlide } from '@/components/home/Hero';
 import QuoteScrub from '@/components/home/QuoteScrub';
 import Showcase, { type ShowcaseItem } from '@/components/home/Showcase';
-import { IconArrow, IconCheck } from '@/components/Icons';
+import { IconArrow } from '@/components/Icons';
+import PricingPlans from '@/components/PricingPlans';
 import BookRing from '@/components/home/BookRing';
 import Marquee from '@/components/Marquee';
 import { Split } from '@/components/Split';
 import { DAILY, ORDERED, PHILOSOPHERS, STATS, booksBy, portrait, profile } from '@/lib/data';
 import { ringBooks } from '@/lib/ring';
-import { FREE_FEATURES, PREMIUM_FEATURES, PRICES } from '@/lib/pricing';
 
 const HERO_ART: Record<string, { art: string; credit: string }> = {
   'marcus-aurelius': { art: 'horatii', credit: 'Jacques-Louis David, Oath of the Horatii, 1784' },
@@ -203,55 +203,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      {/* Pricing (owner ref: Aurix) */}
+      <section className="section" id="pricing">
         <div className="container">
-          <div className="features-head">
-            <div>
-              <span className="eyebrow" data-reveal="fade">
-                Pricing
-              </span>
-              <Split as="h2" className="h2" text="Free to begin. *Premium* to go deeper." />
-            </div>
-            <Link href="/pricing" className="btn btn-ghost" data-reveal="fade">
-              Compare plans <IconArrow />
+          <div className="gx-head">
+            <span className="pr-pill" data-reveal="fade">
+              Pricing
+            </span>
+            <Split as="h2" className="gx-title" text="Free to begin. *Premium* to go deeper." />
+            <p className="gx-lede" data-reveal="up">
+              The books, ten philosophers and the daily practice are free. Premium is for going further.
+            </p>
+          </div>
+          <PricingPlans />
+          <p className="center" style={{ marginTop: 18 }}>
+            <Link href="/pricing" className="btn btn-ghost">
+              Compare plans in detail <IconArrow />
             </Link>
-          </div>
-          <div className="plans" data-stagger="">
-            <div className="card plan">
-              <span className="eyebrow plain">Free</span>
-              <div className="price">
-                $0<small>forever</small>
-              </div>
-              <ul>
-                {FREE_FEATURES.slice(0, 4).map((f) => (
-                  <li key={f}>
-                    <IconCheck /> {f}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/download" className="btn btn-secondary">
-                Join the waitlist
-              </Link>
-            </div>
-            <div className="card plan premium">
-              <span className="eyebrow plain gold">Premium</span>
-              <div className="price">
-                ${PRICES.yearly}
-                <small>a year · or ${PRICES.monthly} a month</small>
-              </div>
-              <ul>
-                {PREMIUM_FEATURES.map((f) => (
-                  <li key={f}>
-                    <IconCheck /> {f}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/pricing" className="btn btn-primary">
-                See Premium <IconArrow />
-              </Link>
-            </div>
-          </div>
+          </p>
         </div>
       </section>
 

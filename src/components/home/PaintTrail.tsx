@@ -10,7 +10,7 @@ import { IconArrow } from '../Icons';
 export type TrailArt = { src: string; name: string };
 
 const GAP = 90; // px of pointer travel between paintings
-const LIFE = 1100; // ms each painting stays
+const LIFE = 600; // ms each painting stays
 
 export default function PaintTrail({ art }: { art: TrailArt[] }) {
   const root = useRef<HTMLElement>(null);
@@ -51,7 +51,7 @@ export default function PaintTrail({ art }: { art: TrailArt[] }) {
       card.append(img, cap);
       box.append(card);
       setTimeout(() => card.classList.add('out'), LIFE);
-      setTimeout(() => card.remove(), LIFE + 700);
+      setTimeout(() => card.remove(), LIFE + 500);
     };
     const leave = () => (last = null);
     el.addEventListener('pointermove', move);

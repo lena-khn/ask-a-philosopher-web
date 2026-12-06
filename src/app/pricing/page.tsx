@@ -17,7 +17,7 @@ export default function PricingPage() {
       <PageHero eyebrow="Pricing" title="Wisdom shouldn’t be *behind* a paywall." lead="So the books are free, ten philosophers are free, and the daily practice is free. Premium is for going further." />
       <section className="section" style={{ paddingTop: 10 }}>
         <div className="container">
-          <PricingPlans />
+          <PricingPlans now />
         </div>
       </section>
 
