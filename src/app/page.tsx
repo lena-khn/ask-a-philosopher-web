@@ -67,64 +67,61 @@ export default function Home() {
         </Marquee>
       </div>
 
-      {/* Not an AI wrapper: grounded answers, shown as the app itself (refs: Babble, praktika, Growth Up) */}
-      <section className="section app-sec" id="grounded">
+      {/* Not an AI wrapper: the app itself, on a classical stage */}
+      <section className="section" id="grounded">
         <div className="container">
-          <div className="app-pills" data-stagger="">
-            <span>Not another chatbot</span>
-            <span>Grounded in the source</span>
-            <span>{STATS.thinkers} thinkers</span>
-          </div>
-        </div>
-        <div className="app-stage">
-          <div className="app-word" aria-hidden="true">
-            <span data-speed="0.3">Grounded</span>
-          </div>
-          <span className="app-spark s1" aria-hidden="true">✦</span>
-          <span className="app-spark s2" aria-hidden="true">✦</span>
-          <span className="app-spark s3" aria-hidden="true">✦</span>
-          <div className="app-ph-wrap l">
-            <div data-speed="-0.35">
-            <Iphone className="app-ph" label="The reader in the app">
-              <ReaderScreen book="The Enchiridion" section={epictetus.cite.split(' · ')[0]} quote={epictetus.quote} author="Epictetus" />
-            </Iphone>
+          <div className="app-panel" data-reveal="scale">
+            <div className="app-bg" aria-hidden="true">
+              <img src="/art/apotheosis-homer.jpg" alt="" loading="lazy" data-zoom="" />
             </div>
-          </div>
-          <div className="app-ph-wrap m">
-            <div data-reveal="up">
-            <Iphone className="app-ph" label="A chat with Marcus Aurelius in the app">
-              <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
-            </Iphone>
+            <div className="app-head">
+              <div>
+                <span className="sc-index">
+                  <b>✦</b>
+                  <i />
+                  Not another chatbot
+                </span>
+                <Split as="h2" className="app-title" text="Every answer, grounded in what they actually wrote." />
+              </div>
+              <ul className="app-legend" data-stagger="">
+                <li>
+                  <i className="quote-c" /> Direct quotation
+                </li>
+                <li>
+                  <i className="doc-c" /> Documented teaching
+                </li>
+                <li>
+                  <i className="ai-c" /> AI interpretation
+                </li>
+                <li>
+                  <i className="unsure-c" /> Uncertain
+                </li>
+              </ul>
             </div>
-          </div>
-          <div className="app-ph-wrap r">
-            <div data-speed="-0.2">
-            <Iphone className="app-ph" label="Today’s passage in the app">
-              <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
-            </Iphone>
+            <div className="app-stage">
+              <div className="app-ph-wrap l">
+                <div data-speed="-0.25">
+                  <Iphone className="app-ph" label="The reader in the app">
+                    <ReaderScreen book="The Enchiridion" section={epictetus.cite.split(' · ')[0]} quote={epictetus.quote} author="Epictetus" />
+                  </Iphone>
+                </div>
+              </div>
+              <div className="app-ph-wrap m">
+                <div data-speed="-0.12">
+                  <Iphone className="app-ph" label="A chat with Marcus Aurelius in the app">
+                    <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
+                  </Iphone>
+                </div>
+              </div>
+              <div className="app-ph-wrap r">
+                <div data-speed="-0.25">
+                  <Iphone className="app-ph" label="Today’s passage in the app">
+                    <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
+                  </Iphone>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="app-tile-wrap" aria-hidden="true">
-            <div data-speed="-0.5">
-              <img className="app-tile" src="/app-icon.png" alt="" />
-            </div>
-          </div>
-        </div>
-        <div className="container app-foot">
-          <Split as="h2" className="h2" text="Every answer, *grounded* in what they actually wrote." />
-          <div className="labels" data-stagger="">
-            <span className="lbl">
-              <i className="quote-c" /> Direct quotation
-            </span>
-            <span className="lbl">
-              <i className="doc-c" /> Documented teaching
-            </span>
-            <span className="lbl">
-              <i className="ai-c" /> AI interpretation
-            </span>
-            <span className="lbl">
-              <i className="unsure-c" /> Uncertain
-            </span>
+            <span className="credit app-credit">Ingres, The Apotheosis of Homer, 1827</span>
           </div>
         </div>
       </section>
@@ -179,35 +176,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats */}
+      {/* Numbers: four arched niches, each over a painting (classical frame, modern type) */}
       <section className="section tight">
         <div className="container">
-          <div className="stats">
-            <div className="stat">
-              <div className="v">
-                <span data-count={STATS.thinkers}>{STATS.thinkers}</span>
+          <div className="niches" data-stagger="">
+            {[
+              { art: 'school-of-athens', k: 'Thinkers', v: STATS.thinkers, d: 'From Lao Tzu to Camus' },
+              { art: 'astronomer', k: 'Books', v: STATS.books, d: 'Public domain, free to read' },
+              { art: 'meditation', k: 'Hours of reading', v: STATS.hours, d: 'From the Apology to Zarathustra' },
+              { art: 'parnassus', k: 'Free forever', v: STATS.free, d: 'Thinkers you can talk to, no card' },
+            ].map((n, idx) => (
+              <div key={n.k} className="niche">
+                <img src={`/art/${n.art}.jpg`} alt="" loading="lazy" />
+                <span className="niche-num" aria-hidden="true">
+                  {['I', 'II', 'III', 'IV'][idx]}
+                </span>
+                <div className="niche-body">
+                  <b data-count={n.v}>{n.v.toLocaleString('en-US')}</b>
+                  <span className="niche-k">{n.k}</span>
+                  <p>{n.d}</p>
+                </div>
               </div>
-              <p>philosophers, generals and sages, from Lao Tzu to Camus</p>
-            </div>
-            <div className="stat">
-              <div className="v">
-                <span data-count={STATS.books}>{STATS.books}</span>
-              </div>
-              <p>public-domain books in the library, free to read</p>
-            </div>
-            <div className="stat">
-              <div className="v">
-                <span data-count={STATS.hours}>{STATS.hours.toLocaleString('en-US')}</span>
-                <small>h</small>
-              </div>
-              <p>of reading, from the Apology to Zarathustra</p>
-            </div>
-            <div className="stat">
-              <div className="v">
-                <span data-count={STATS.free}>{STATS.free}</span>
-              </div>
-              <p>philosophers free forever — no card needed</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>

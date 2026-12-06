@@ -10,8 +10,8 @@
   --text-2: #c5c5c5;
   --muted: #9c9c9c;
   --light: #ededed;
-  --gold: #d6aa5a;
-  --gold-soft: rgba(214, 170, 90, 0.14);
+  --gold: #cbb592;
+  --gold-soft: rgba(203, 181, 146, 0.14);
   --danger: #c95d55;
   --online: #78be82;
   --gradient: linear-gradient(100deg, #f5eddf 0%, #f4f4f4 55%, #b8cfe1 100%);
@@ -303,7 +303,7 @@ label.field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; 
 .prose li { margin: 6px 0; }
 .prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--text); font-weight: 600; }
-.notice { border: 1px solid rgba(214, 170, 90, 0.35); background: var(--gold-soft); color: #ead3a6; border-radius: 14px; padding: 16px 20px; font-size: 14px; line-height: 1.6; }
+.notice { border: 1px solid rgba(203, 181, 146, 0.35); background: var(--gold-soft); color: #ead3a6; border-radius: 14px; padding: 16px 20px; font-size: 14px; line-height: 1.6; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .js [data-stagger] > * { opacity: 0; }

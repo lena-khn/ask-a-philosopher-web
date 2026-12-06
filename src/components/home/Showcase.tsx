@@ -12,6 +12,7 @@ import { IconArrow } from '../Icons';
 export type ShowcaseItem = { p: Philosopher; art?: string; credit?: string; books: Book[] };
 
 const DUR = 7;
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
 export default function Showcase({ items }: { items: ShowcaseItem[] }) {
   const [i, setI] = useState(0);
@@ -59,7 +60,11 @@ export default function Showcase({ items }: { items: ShowcaseItem[] }) {
       {cur.credit && <span className="credit showcase-credit">{cur.credit}</span>}
 
       <div className="showcase-info" key={cur.p.id}>
-        <span className="eyebrow swap">{cur.p.school}</span>
+        <span className="sc-index swap">
+          <b>{ROMAN[i] ?? i + 1}</b>
+          <i />
+          {cur.p.school}
+        </span>
         <h3 className="nm swap" style={{ animationDelay: '0.05s' }}>
           {cur.p.name}
         </h3>
