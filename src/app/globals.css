@@ -16,7 +16,6 @@
   --online: #78be82;
   --gradient: linear-gradient(100deg, #f5eddf 0%, #f4f4f4 55%, #b8cfe1 100%);
   --silver: linear-gradient(180deg, #ffffff 0%, #d9d9d9 45%, #8d8d8d 100%);
-  --dot: rgba(217, 217, 217, 0.05);
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1320px;
   --r-card: 18px;
@@ -36,13 +35,12 @@ html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
   background-color: var(--bg);
-  /* Dot grid over two faint lights (warm candle, cool moon) so the dark never reads flat. */
+  /* Two faint lights (warm candle, cool moon) so the dark never reads flat. */
   background-image:
-    radial-gradient(var(--dot) 1px, transparent 1.2px),
     radial-gradient(ellipse 60% 50% at 12% 18%, rgba(220, 170, 100, 0.09), transparent 70%),
     radial-gradient(ellipse 55% 45% at 88% 62%, rgba(150, 185, 220, 0.07), transparent 70%);
-  background-size: 16px 16px, 100% 100%, 100% 100%;
-  background-attachment: scroll, fixed, fixed;
+  background-size: 100% 100%, 100% 100%;
+  background-attachment: fixed, fixed;
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;

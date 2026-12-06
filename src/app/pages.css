@@ -205,8 +205,6 @@
   overflow: hidden;
   border-radius: calc(var(--pw, 300px) * 0.14);
   background: var(--bg);
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
-  background-size: 16px 16px;
   box-shadow: 0 0 0 calc(var(--pw, 300px) * 0.018) #000;
   isolation: isolate;
 }
