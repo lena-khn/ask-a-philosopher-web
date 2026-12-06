@@ -7,11 +7,11 @@
   --pressed: #131313;
   --border: #313131;
   --text: #ffffff;
-  --text-2: #c5c5c5;
-  --muted: #9c9c9c;
+  --text-2: #d5d0c7;
+  --muted: #a9a399;
   --light: #ededed;
-  --gold: #cbb592;
-  --gold-soft: rgba(203, 181, 146, 0.14);
+  --gold: #dcc08e;
+  --gold-soft: rgba(220, 192, 142, 0.16);
   --danger: #c95d55;
   --online: #78be82;
   --gradient: linear-gradient(100deg, #f5eddf 0%, #f4f4f4 55%, #b8cfe1 100%);
@@ -36,8 +36,13 @@ html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
-  background-size: 16px 16px;
+  /* Dot grid over two faint lights (warm candle, cool moon) so the dark never reads flat. */
+  background-image:
+    radial-gradient(var(--dot) 1px, transparent 1.2px),
+    radial-gradient(ellipse 60% 50% at 12% 18%, rgba(220, 170, 100, 0.09), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 62%, rgba(150, 185, 220, 0.07), transparent 70%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed;
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
@@ -84,6 +89,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; margin: 0; }
 .silver { background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .gold { color: var(--gold); }
+/* Accent words glow like gilt: a light-to-warm gradient instead of one flat colour. */
+h1 .gold, h2 .gold, h3 .gold, .h2 .gold, .h1 .gold {
+  background: linear-gradient(100deg, #f3dcae 0%, #fff4dc 45%, #d9b679 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 24px rgba(220, 180, 110, 0.25));
+}
 .eyebrow {
   font-family: var(--sans);
   font-weight: 500;
@@ -303,7 +317,7 @@ label.field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; 
 .prose li { margin: 6px 0; }
 .prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--text); font-weight: 600; }
-.notice { border: 1px solid rgba(203, 181, 146, 0.35); background: var(--gold-soft); color: #ead3a6; border-radius: 14px; padding: 16px 20px; font-size: 14px; line-height: 1.6; }
+.notice { border: 1px solid rgba(220, 192, 142, 0.35); background: var(--gold-soft); color: #ead3a6; border-radius: 14px; padding: 16px 20px; font-size: 14px; line-height: 1.6; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .js [data-stagger] > * { opacity: 0; }

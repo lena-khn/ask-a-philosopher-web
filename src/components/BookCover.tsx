@@ -5,7 +5,7 @@ import { philosopher, shortTitle } from '@/lib/data';
 
 const PAPERS = [
   { paper: '#F1E8D6', ink: '#2A1D14', accent: '#9C3B2A' },
-  { paper: '#1F2E4A', ink: '#F4ECDD', accent: '#cbb592' },
+  { paper: '#1F2E4A', ink: '#F4ECDD', accent: '#dcc08e' },
   { paper: '#B5472F', ink: '#FBF1E2', accent: '#F2C879' },
   { paper: '#E9DFC6', ink: '#1E2B24', accent: '#2F5D4A' },
   { paper: '#24392F', ink: '#F2ECD9', accent: '#D8B66A' },
