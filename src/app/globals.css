@@ -286,9 +286,9 @@ label.field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; 
 .ft-side.r { text-align: right; }
 .ft-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 8.2vw, 140px); line-height: 0.95; letter-spacing: -0.03em; color: #f4eee4; text-align: center; }
 .ft-title em { font-style: italic; color: var(--gold); }
-.ft-crowd { position: relative; margin-top: clamp(-70px, -4vw, -20px); height: clamp(220px, 32vw, 520px); }
-.ft-crowd img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 38%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 38%, #000 82%, transparent 100%); }
-.ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 18px; padding-bottom: 30px; }
+.ft-crowd { position: relative; z-index: 1; margin-top: clamp(-40px, -2vw, -10px); }
+.ft-crowd img { display: block; width: 100%; height: auto; }
+.ft-bottom { position: relative; z-index: 2; border-top: 1px solid rgba(255, 255, 255, 0.07); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 18px; padding-bottom: 30px; }
 @media (max-width: 800px) {
   .ft-top { flex-direction: column; align-items: flex-start; }
   .ft-links { gap: 8px 20px; }

@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 
-import { WaitlistForm } from '@/components/Forms';
+import { WaitlistInline } from '@/components/Forms';
+import { DailyScreen, ReaderScreen } from '@/components/home/AppScreens';
+import ChatDemo from '@/components/home/ChatDemo';
 import { IconPlay } from '@/components/Icons';
+import Iphone from '@/components/Iphone';
 import { Split } from '@/components/Split';
-import { ORDERED, STATS } from '@/lib/data';
+import { DAILY, portrait } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'Download — join the waitlist',
@@ -11,40 +14,51 @@ export const metadata: Metadata = {
 };
 
 export default function DownloadPage() {
+  const marcus = DAILY.find((d) => d.cite.startsWith('Meditations II.1'))!;
+  const epictetus = DAILY.find((d) => d.cite.startsWith('Enchiridion'))!;
+  const nietzsche = DAILY.find((d) => d.authorId === 'nietzsche')!;
   return (
     <>
-      <section className="page-hero" style={{ paddingBottom: 90 }}>
-        <div className="grid-lines" />
-        <div className="container dl">
-          <div>
-            <span className="eyebrow" data-reveal="fade" data-now="">
-              Download
-            </span>
-            <Split as="h1" className="h1" text="Coming soon to *Google Play.*" now delay={0.1} />
-            <p className="lead" data-reveal="up" data-now="" data-delay="0.35" style={{ margin: '26px 0 36px' }}>
-              We’re putting the finishing touches on the Android app. Leave your email and we’ll write to you once, the day it’s ready — with nothing else in between.
-            </p>
-            <div data-reveal="up" data-now="" data-delay="0.45">
-              <WaitlistForm thinkers={ORDERED.map((p) => ({ id: p.id, name: p.name }))} />
-            </div>
-            <div className="row wrap gap-12" style={{ marginTop: 34 }} data-reveal="fade" data-now="" data-delay="0.6">
-              <span className="hero-store" style={{ opacity: 0.6 }} aria-label="Google Play — coming soon">
-                <IconPlay size={20} />
-                <span>
-                  <small>Coming soon on</small>
-                  Google Play
-                </span>
-              </span>
-              <span className="small muted">Android first. Other platforms later.</span>
-            </div>
+      {/* Owner refs: "Investing for those who take it seriously", Atmos, Carely */}
+      <section className="dl-hero">
+        <div className="container gx-head">
+          <span className="gr-eyebrow" data-reveal="fade" data-now="">
+            <b>✦</b> Download
+          </span>
+          <Split as="h1" className="wl-title" text="Coming soon to *Google Play.*" now delay={0.1} />
+          <p className="wl-lede" data-reveal="up" data-now="" data-delay="0.3">
+            We’re putting the finishing touches on the Android app. Leave your email and we’ll write once, on the day it’s ready.
+          </p>
+          <div className="dl-form" data-reveal="up" data-now="" data-delay="0.4">
+            <WaitlistInline />
           </div>
-          <div className="dl-art" data-reveal="clip" data-now="" data-delay="0.2">
-            <img src="/art/rembrandt-aristotle.jpg" alt="Rembrandt, Aristotle with a Bust of Homer" data-zoom="" />
-            <div className="cap">
-              <p className="serif" style={{ fontSize: 26, margin: '0 0 6px', lineHeight: 1.2 }}>
-                {STATS.thinkers} thinkers. {STATS.books} books. One app.
-              </p>
-              <span className="credit">Rembrandt, Aristotle with a Bust of Homer, 1653</span>
+          <div className="dl-store" data-reveal="fade" data-now="" data-delay="0.5">
+            <span className="dl-badge" aria-label="Google Play, coming soon">
+              <IconPlay size={18} />
+              <span>
+                <small>Coming soon on</small>
+                Google Play
+              </span>
+            </span>
+            <span className="small muted">Android first. Other platforms later.</span>
+          </div>
+        </div>
+        <div className="container">
+          <div className="gx-stage dl-stage" data-reveal="up" data-now="" data-delay="0.3" aria-hidden="true">
+            <div className="gx-ph l">
+              <Iphone>
+                <ReaderScreen book="The Enchiridion" section={epictetus.cite.split(' · ')[0]} quote={epictetus.quote} author="Epictetus" />
+              </Iphone>
+            </div>
+            <div className="gx-ph m">
+              <Iphone>
+                <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
+              </Iphone>
+            </div>
+            <div className="gx-ph r">
+              <Iphone>
+                <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
+              </Iphone>
             </div>
           </div>
         </div>

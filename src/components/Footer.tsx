@@ -1,5 +1,5 @@
 // Footer (owner ref: Kunsthistorisches Museum "Once in a Lifetime"): a thin index row, one large
-// serif line with a small note either side, and a crowd of philosophers rising from the bottom edge.
+// serif line with a small note either side, and the philosophers at one table along the bottom edge.
 import Link from 'next/link';
 
 import { STATS } from '@/lib/data';
@@ -55,12 +55,12 @@ export default function Footer() {
       </div>
 
       <div className="ft-crowd" aria-hidden="true">
-        <img src="/art/footer-crowd.jpg" alt="" loading="lazy" decoding="async" />
+        <img src="/art/footer-banquet.webp" alt="" width={2000} height={541} loading="lazy" decoding="async" />
       </div>
 
       <div className="container ft-bottom">
         <span className="credit">© {new Date().getFullYear()} Ask a Philosopher</span>
-        <span className="credit">Raphael, The School of Athens, 1509–11. Paintings via Wikimedia Commons; texts via Project Gutenberg.</span>
+        <span className="credit">Paintings via Wikimedia Commons. Texts via Project Gutenberg.</span>
       </div>
     </footer>
   );

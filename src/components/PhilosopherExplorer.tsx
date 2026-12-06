@@ -25,64 +25,77 @@ export default function PhilosopherExplorer({ items }: { items: Item[] }) {
 
   return (
     <>
-      <div className="filters">
-        <div className="row wrap gap-8" role="group" aria-label="Access">
+      <div className="pf-bar">
+        <div className="pf-tabs" role="group" aria-label="Access">
           {ACCESS.map((a) => (
-            <button key={a} className="chip" aria-pressed={access === a} onClick={() => setAccess(a)}>
+            <button key={a} type="button" aria-pressed={access === a} onClick={() => setAccess(a)}>
               {a}
-              {a !== 'All' && <span style={{ opacity: 0.6 }}>{items.filter((p) => (a === 'Free' ? p.free : !p.free)).length}</span>}
+              <span>{a === 'All' ? items.length : items.filter((p) => (a === 'Free' ? p.free : !p.free)).length}</span>
             </button>
           ))}
-          <select className="input" style={{ width: 'auto', height: 38, borderRadius: 19, fontSize: 13 }} value={school} onChange={(e) => setSchool(e.target.value)} aria-label="Tradition">
-            {schools.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
         </div>
-        <label className="search">
+        <select className="pf-select" value={school} onChange={(e) => setSchool(e.target.value)} aria-label="Tradition">
+          {schools.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+        <label className="pf-search">
           <IconSearch />
           <span className="visually-hidden">Search philosophers</span>
-          <input className="input" placeholder="Search: stoicism, power, doubt…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input type="search" placeholder="Search: stoicism, power, doubt…" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
       </div>
+      <p className="pf-count" aria-live="polite">
+        {shown.length === items.length ? `All ${items.length} thinkers` : `${shown.length} of ${items.length} thinkers`}
+      </p>
 
       {shown.length === 0 ? (
         <div className="empty">
           <p className="h3">No one by that name — yet.</p>
           <p>Try a school like “stoicism” or a topic like “power”.</p>
+          <button
+            type="button"
+            className="gr-btn"
+            onClick={() => {
+              setQ('');
+              setAccess('All');
+              setSchool('All traditions');
+            }}
+          >
+            Clear filters
+          </button>
         </div>
       ) : (
-        <div className="p-grid">
+        <div className="pc-grid">
           {shown.map((p, n) => (
-            <Link key={p.id} href={`/philosophers/${p.id}`} className="p-card" style={{ animationDelay: `${Math.min(n, 12) * 0.04}s` }}>
-              {p.art && (
-                <div className="bgart" aria-hidden="true">
-                  <img src={`/art/${p.art}.jpg`} alt="" loading="lazy" />
-                </div>
-              )}
-              <div className="top">
+            <Link key={p.id} href={`/philosophers/${p.id}`} className="pc" style={{ animationDelay: `${Math.min(n, 12) * 0.04}s` }}>
+              <div className="pc-art" aria-hidden="true">
+                {p.art && <img src={`/art/${p.art}.jpg`} alt="" loading="lazy" decoding="async" />}
+                <span className="pc-no">{roman(items.indexOf(p) + 1)}</span>
+                <span className={`pc-badge${p.free ? ' free' : ''}`}>
+                  {p.free ? (
+                    'Free'
+                  ) : (
+                    <>
+                      <IconLock size={11} /> Premium
+                    </>
+                  )}
+                </span>
+              </div>
+              <div className="pc-head">
                 <span className="orb">
                   <img src={`/portraits/${p.id}.png`} alt="" loading="lazy" />
                 </span>
-                {p.free ? (
-                  <span className="badge free">Free</span>
-                ) : (
-                  <span className="badge">
-                    <IconLock size={12} /> Premium
+                <div>
+                  <span className="pc-nm">{p.name}</span>
+                  <span className="pc-meta">
+                    {p.school} · {p.dates}
                   </span>
-                )}
+                </div>
               </div>
-              <div className="info">
-                <span className="meta">
-                  {p.school} · {p.dates}
-                </span>
-                <span className="nm">{p.name}</span>
-                <span className="tg">{p.tagline}</span>
-                <span className="meta" style={{ marginTop: 6 }}>
-                  {p.books ? `${p.books} book${p.books > 1 ? 's' : ''} in the library` : 'Books coming soon'}
-                </span>
-              </div>
-              <span className="go">
+              <p className="pc-tg">{p.tagline}</p>
+              <span className="pc-foot">
+                {p.books ? `${p.books} book${p.books > 1 ? 's' : ''} in the library` : 'Books coming soon'}
                 <IconArrow />
               </span>
             </Link>
@@ -91,4 +104,11 @@ export default function PhilosopherExplorer({ items }: { items: Item[] }) {
       )}
     </>
   );
+}
+
+function roman(n: number) {
+  const r: [number, string][] = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  let out = '';
+  for (const [v, s] of r) while (n >= v) ((out += s), (n -= v));
+  return out;
 }

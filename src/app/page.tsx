@@ -259,7 +259,6 @@ export default function Home() {
       <section className="section" id="waitlist">
         <div className="container">
           <div className="wl" data-reveal="scale">
-            <span className="wl-glow" aria-hidden="true" />
             <span className="gr-eyebrow">
               <b>✦</b> Waitlist
             </span>
@@ -276,7 +275,7 @@ export default function Home() {
             </div>
             <div className="wl-phones" aria-hidden="true">
               <div className="wl-ph l">
-                <div data-speed="-0.06">
+                <div data-speed="-0.04">
                   <Iphone>
                     <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
                   </Iphone>

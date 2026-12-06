@@ -22,10 +22,16 @@ export default function PaintTrail({ art }: { art: TrailArt[] }) {
     if (!el || !box || matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
     let i = 0;
     let last: { x: number; y: number } | null = null;
-    // Warm the cache so the first paintings appear without a blank frame.
-    art.forEach((a) => (new Image().src = a.src));
+    // Fetch the paintings only once the pointer reaches the section, so the page itself stays light.
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return;
+      warmed = true;
+      art.forEach((a) => (new Image().src = a.src));
+    };
 
     const move = (e: PointerEvent) => {
+      warm();
       const r = el.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
