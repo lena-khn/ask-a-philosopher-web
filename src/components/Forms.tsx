@@ -162,3 +162,47 @@ export function ContactForm() {
     </form>
   );
 }
+
+/** One-line waitlist form for the home page: email and a join button in one pill, consent below. */
+export function WaitlistInline() {
+  const [state, setState] = useState<State>({ kind: 'idle' });
+  if (state.kind === 'ok')
+    return (
+      <p className="wl-done" role="status">
+        <i className="quote-c" /> You’re on the list. We’ll write once, on launch day.
+      </p>
+    );
+  return (
+    <form
+      className="wl-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        setState({ kind: 'sending' });
+        setState(await send('/api/waitlist', { email: f.get('email'), consent: f.get('consent') === 'on', website: f.get('website') }));
+      }}
+    >
+      <Honeypot />
+      <div className="wl-pill">
+        <label className="sr-only" htmlFor="wl-email">
+          Email
+        </label>
+        <input id="wl-email" name="email" type="email" required autoComplete="email" placeholder="Enter your email" />
+        <button type="submit" disabled={state.kind === 'sending'}>
+          {state.kind === 'sending' ? 'Joining…' : 'Join waitlist'}
+        </button>
+      </div>
+      <label className="wl-consent">
+        <input type="checkbox" name="consent" required />
+        <span>
+          Email me once when it launches. <Link href="/privacy">Privacy Policy</Link>
+        </span>
+      </label>
+      {state.kind === 'err' && (
+        <p className="form-msg err" role="alert">
+          {state.msg}
+        </p>
+      )}
+    </form>
+  );
+}

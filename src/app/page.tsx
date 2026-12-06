@@ -3,25 +3,19 @@ import Link from 'next/link';
 import { DailyScreen, ReaderScreen } from '@/components/home/AppScreens';
 import ChatDemo from '@/components/home/ChatDemo';
 import Iphone from '@/components/Iphone';
-import PhoneTurn from '@/components/home/PhoneTurn';
+import PaintTrail, { type TrailArt } from '@/components/home/PaintTrail';
+import { WaitlistInline } from '@/components/Forms';
 import Features from '@/components/home/Features';
 import Hero, { type HeroSlide } from '@/components/home/Hero';
 import QuoteScrub from '@/components/home/QuoteScrub';
 import Showcase, { type ShowcaseItem } from '@/components/home/Showcase';
 import { IconArrow, IconCheck } from '@/components/Icons';
-import BookRing, { type RingBook } from '@/components/home/BookRing';
+import BookRing from '@/components/home/BookRing';
 import Marquee from '@/components/Marquee';
-import Orbit from '@/components/Orbit';
 import { Split } from '@/components/Split';
-import { BOOKS, DAILY, ORDERED, PHILOSOPHERS, STATS, booksBy, philosopher, portrait, profile, shortTitle } from '@/lib/data';
+import { DAILY, ORDERED, PHILOSOPHERS, STATS, booksBy, portrait, profile } from '@/lib/data';
+import { ringBooks } from '@/lib/ring';
 import { FREE_FEATURES, PREMIUM_FEATURES, PRICES } from '@/lib/pricing';
-
-const GROUNDS = [
-  { c: 'quote-c', name: 'Direct quotation', text: 'Their exact words, with the book and chapter.' },
-  { c: 'doc-c', name: 'Documented teaching', text: 'What they are known to have taught, with a source.' },
-  { c: 'ai-c', name: 'AI interpretation', text: 'Marked clearly when the reply reasons beyond the text.' },
-  { c: 'unsure-c', name: 'Uncertain', text: 'Said plainly when the record is thin.' },
-];
 
 const HERO_ART: Record<string, { art: string; credit: string }> = {
   'marcus-aurelius': { art: 'horatii', credit: 'Jacques-Louis David, Oath of the Horatii, 1784' },
@@ -31,6 +25,15 @@ export default function Home() {
   const free = ORDERED.filter((p) => p.free);
   const marcus = DAILY.find((d) => d.cite.startsWith('Meditations II.1'))!;
   const epictetus = DAILY.find((d) => d.cite.startsWith('Enchiridion'))!;
+  const nietzsche = DAILY.find((d) => d.authorId === 'nietzsche')!;
+  // Paintings that follow the cursor above the footer: one per thinker, no repeats.
+  const used = new Set<string>();
+  const trail: TrailArt[] = ORDERED.flatMap((p) => {
+    const art = profile(p.id)?.art;
+    if (!art || used.has(art)) return [];
+    used.add(art);
+    return [{ src: `/art/${art}.jpg`, name: p.short }];
+  });
   const showcase: ShowcaseItem[] = free.map((p) => ({
     p,
     art: profile(p.id)?.art,
@@ -39,19 +42,7 @@ export default function Home() {
       .filter((b) => b.language === 'en')
       .sort((a, b) => Number(b.bundled) - Number(a.bundled)),
   }));
-  // Covers with paintings make the strongest shelf.
-  // One book per painting, bundled books first, for the turning ring.
-  const seen = new Set<string>();
-  const byAuthor = new Map<string, number>();
-  const ring: RingBook[] = BOOKS.filter((b) => b.language === 'en' && b.cover.image)
-    .sort((a, b) => Number(b.bundled) - Number(a.bundled))
-    .filter((b) => !seen.has(b.cover.image!) && seen.add(b.cover.image!))
-    // Mix the authors: each one's first book, then their second, and so on.
-    .map((b) => ({ b, k: byAuthor.set(b.author, (byAuthor.get(b.author) ?? 0) + 1).get(b.author)! }))
-    .sort((x, y) => x.k - y.k)
-    .map(({ b }) => b)
-    .slice(0, 16)
-    .map((b) => ({ id: b.id, title: shortTitle(b.title), author: philosopher(b.author)?.short ?? b.author, art: b.cover.image! }));
+  const ring = ringBooks();
   // Hero slides: free thinkers whose paintings hold up full screen.
   const slides: HeroSlide[] = ['socrates', 'plato', 'marcus-aurelius', 'nietzsche', 'epictetus'].map((id) => {
     const pr = profile(id)!;
@@ -74,42 +65,47 @@ export default function Home() {
         </Marquee>
       </div>
 
-      {/* Not an AI wrapper: the app itself, on a classical stage */}
+      {/* The app: three calm phones on a soft light (owner refs: Carely, Tokyo, Scroll Tracker) */}
       <section className="section" id="grounded">
         <div className="container">
-          <div className="gr" data-reveal="scale">
-            <div className="gr-tl">
-              <span className="gr-eyebrow">
-                <b>✦</b> Our promise
+          <div className="gx-head">
+            <span className="gr-eyebrow" data-reveal="fade">
+              <b>✦</b> Our promise
+            </span>
+            <Split as="h2" className="gx-title" text="Grounded in *their own words.*" />
+            <p className="gx-lede" data-reveal="up">
+              Every answer is built from what they actually wrote, and every line tells you where it came from.
+            </p>
+          </div>
+          <div className="gx-stage" data-reveal="up">
+            <span className="gx-halo" aria-hidden="true" />
+            <div className="gx-ph l">
+              <Iphone label="The reader in the app">
+                <ReaderScreen book="The Enchiridion" section={epictetus.cite.split(' · ')[0]} quote={epictetus.quote} author="Epictetus" />
+              </Iphone>
+            </div>
+            <div className="gx-ph m">
+              <Iphone label="A chat with Marcus Aurelius in the app">
+                <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
+              </Iphone>
+            </div>
+            <div className="gx-ph r">
+              <Iphone label="Today’s passage in the app">
+                <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
+              </Iphone>
+            </div>
+            <p className="gx-note a">
+              <i className="quote-c" />
+              <span>
+                <b>Direct quotation.</b> Their exact words, with the book and chapter.
               </span>
-              <p className="gr-lede">Every answer is built from what they actually wrote, and every line tells you where it came from.</p>
-              <Link href="/download" className="gr-btn">
-                Join the waitlist <IconArrow />
-              </Link>
-            </div>
-            <ul className="gr-card" data-stagger="">
-              {GROUNDS.map((g) => (
-                <li key={g.name}>
-                  <i className={g.c} />
-                  <div>
-                    <b>{g.name}</b>
-                    <span>{g.text}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div className="gr-phone">
-              <PhoneTurn>
-                <Iphone label="A chat with Marcus Aurelius in the app">
-                  <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
-                </Iphone>
-              </PhoneTurn>
-            </div>
-            <h2 className="gr-title">
-              Grounded in
-              <br />
-              <em>their own words.</em>
-            </h2>
+            </p>
+            <p className="gx-note b">
+              <i className="ai-c" />
+              <span>
+                <b>AI interpretation.</b> Marked clearly whenever a reply reasons beyond the text.
+              </span>
+            </p>
           </div>
         </div>
       </section>
@@ -259,15 +255,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <Orbit ids={ORDERED.map((p) => p.id)}>
-        <span className="eyebrow plain">Thirty thinkers are waiting</span>
-        <Split as="h2" className="display" text="Begin the *conversation.*" />
-        <p className="lead">Be the first to know when Ask a Philosopher lands on Google Play.</p>
-        <Link href="/download" className="btn btn-primary">
-          Join the waitlist <IconArrow />
-        </Link>
-      </Orbit>
+      {/* Waitlist (owner refs: "Investing for those who take it seriously", Atmos) */}
+      <section className="section" id="waitlist">
+        <div className="container">
+          <div className="wl" data-reveal="scale">
+            <span className="wl-glow" aria-hidden="true" />
+            <span className="gr-eyebrow">
+              <b>✦</b> Waitlist
+            </span>
+            <Split as="h2" className="wl-title" text="Be the first to *ask.*" />
+            <p className="wl-lede">Ask a Philosopher arrives on Google Play soon. Leave your email and we’ll write once, on launch day.</p>
+            <WaitlistInline />
+            <div className="wl-proof">
+              <span className="wl-faces" aria-hidden="true">
+                {['socrates', 'marcus-aurelius', 'nietzsche', 'lao-tzu'].map((id) => (
+                  <img key={id} src={portrait(id)} alt="" />
+                ))}
+              </span>
+              {STATS.thinkers} thinkers are waiting to talk
+            </div>
+            <div className="wl-phones" aria-hidden="true">
+              <div className="wl-ph l">
+                <div data-speed="-0.06">
+                  <Iphone>
+                    <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
+                  </Iphone>
+                </div>
+              </div>
+              <div className="wl-ph r">
+                <div data-speed="-0.12">
+                  <Iphone>
+                    <ReaderScreen book="The Enchiridion" section={epictetus.cite.split(' · ')[0]} quote={epictetus.quote} author="Epictetus" />
+                  </Iphone>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <PaintTrail art={trail} />
     </>
   );
 }
