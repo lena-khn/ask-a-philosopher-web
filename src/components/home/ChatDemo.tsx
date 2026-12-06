@@ -30,8 +30,7 @@ export default function ChatDemo({ quote, cite, portrait }: Props) {
   }, []);
 
   return (
-    <div className="phone" ref={ref} data-reveal="up">
-      <div className="phone-screen">
+    <div className="chat-app" ref={ref}>
         <div className="phone-head">
           <span className="orb" style={{ width: 42, height: 42 }}>
             <img src={portrait} alt="" />
@@ -94,7 +93,6 @@ export default function ChatDemo({ quote, cite, portrait }: Props) {
             <IconArrow size={16} />
           </b>
         </div>
-      </div>
     </div>
   );
 }

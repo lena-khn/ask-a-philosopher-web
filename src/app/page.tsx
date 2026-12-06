@@ -1,6 +1,8 @@
 import Link from 'next/link';
 
+import { DailyScreen, ReaderScreen } from '@/components/home/AppScreens';
 import ChatDemo from '@/components/home/ChatDemo';
+import Iphone from '@/components/Iphone';
 import Features from '@/components/home/Features';
 import Hero, { type HeroSlide } from '@/components/home/Hero';
 import QuoteScrub from '@/components/home/QuoteScrub';
@@ -21,6 +23,7 @@ export default function Home() {
   const free = ORDERED.filter((p) => p.free);
   const marcus = DAILY.find((d) => d.cite.startsWith('Meditations II.1'))!;
   const epictetus = DAILY.find((d) => d.cite.startsWith('Enchiridion'))!;
+  const nietzsche = DAILY.find((d) => d.authorId === 'nietzsche')!;
   const showcase: ShowcaseItem[] = free.map((p) => ({
     p,
     art: profile(p.id)?.art,
@@ -64,56 +67,65 @@ export default function Home() {
         </Marquee>
       </div>
 
-      {/* Not an AI wrapper: grounded answers */}
-      <section className="section" id="grounded">
-        <div className="container grounded">
-          <div>
-            <span className="eyebrow" data-reveal="fade">
-              Not another chatbot
-            </span>
-            <Split as="h2" className="h2" text="Every answer, *grounded* in what they actually wrote." />
-            <p className="lead" data-reveal="up" style={{ marginTop: 24 }}>
-              Each philosopher answers in their own voice, from their own books. When they quote, you can open the exact passage. When the AI interprets, it says so.
-            </p>
-            <div className="steps" data-stagger="">
-              <div className="step">
-                <span className="n">01</span>
-                <div>
-                  <h3>Ask about your real life</h3>
-                  <p>Work, love, fear, ambition, grief — in plain words.</p>
-                </div>
-              </div>
-              <div className="step">
-                <span className="n">02</span>
-                <div>
-                  <h3>They answer in character</h3>
-                  <p>Socrates questions you. Epictetus drills you. Nietzsche provokes you. Each has their own method.</p>
-                </div>
-              </div>
-              <div className="step">
-                <span className="n">03</span>
-                <div>
-                  <h3>Open the source</h3>
-                  <p>Tap any citation to read the passage in the library, in context.</p>
-                </div>
-              </div>
-            </div>
-            <div className="labels" data-stagger="">
-              <span className="lbl">
-                <i className="quote-c" /> Direct quotation
-              </span>
-              <span className="lbl">
-                <i className="doc-c" /> Documented teaching
-              </span>
-              <span className="lbl">
-                <i className="ai-c" /> AI interpretation
-              </span>
-              <span className="lbl">
-                <i className="unsure-c" /> Uncertain
-              </span>
+      {/* Not an AI wrapper: grounded answers, shown as the app itself (refs: Babble, praktika, Growth Up) */}
+      <section className="section app-sec" id="grounded">
+        <div className="container">
+          <div className="app-pills" data-stagger="">
+            <span>Not another chatbot</span>
+            <span>Grounded in the source</span>
+            <span>{STATS.thinkers} thinkers</span>
+          </div>
+        </div>
+        <div className="app-stage">
+          <div className="app-word" aria-hidden="true">
+            <span data-speed="0.3">Grounded</span>
+          </div>
+          <span className="app-spark s1" aria-hidden="true">✦</span>
+          <span className="app-spark s2" aria-hidden="true">✦</span>
+          <span className="app-spark s3" aria-hidden="true">✦</span>
+          <div className="app-ph-wrap l">
+            <div data-speed="-0.35">
+            <Iphone className="app-ph" label="The reader in the app">
+              <ReaderScreen book="The Enchiridion" section={epictetus.cite.split(' · ')[0]} quote={epictetus.quote} author="Epictetus" />
+            </Iphone>
             </div>
           </div>
-          <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
+          <div className="app-ph-wrap m">
+            <div data-reveal="up">
+            <Iphone className="app-ph" label="A chat with Marcus Aurelius in the app">
+              <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
+            </Iphone>
+            </div>
+          </div>
+          <div className="app-ph-wrap r">
+            <div data-speed="-0.2">
+            <Iphone className="app-ph" label="Today’s passage in the app">
+              <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
+            </Iphone>
+            </div>
+          </div>
+          <div className="app-tile-wrap" aria-hidden="true">
+            <div data-speed="-0.5">
+              <img className="app-tile" src="/app-icon.png" alt="" />
+            </div>
+          </div>
+        </div>
+        <div className="container app-foot">
+          <Split as="h2" className="h2" text="Every answer, *grounded* in what they actually wrote." />
+          <div className="labels" data-stagger="">
+            <span className="lbl">
+              <i className="quote-c" /> Direct quotation
+            </span>
+            <span className="lbl">
+              <i className="doc-c" /> Documented teaching
+            </span>
+            <span className="lbl">
+              <i className="ai-c" /> AI interpretation
+            </span>
+            <span className="lbl">
+              <i className="unsure-c" /> Uncertain
+            </span>
+          </div>
         </div>
       </section>
 
