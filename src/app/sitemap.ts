@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { BOOKS, PHILOSOPHERS } from '@/lib/data';
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ask-a-philosopher.vercel.app';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ask-a-philosopher-web.vercel.app';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ['', '/philosophers', '/library', '/pricing', '/download', '/contact', '/privacy', '/terms'];

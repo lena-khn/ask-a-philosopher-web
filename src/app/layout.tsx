@@ -12,7 +12,7 @@ import './pages.css';
 const sans = Plus_Jakarta_Sans({ variable: '--font-sans', subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600', '700', '800'], style: ['normal', 'italic'] });
 const serif = Pochaevsk({ variable: '--font-serif', subsets: ['latin'], weight: '400', adjustFontFallback: false });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ask-a-philosopher.vercel.app';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ask-a-philosopher-web.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
