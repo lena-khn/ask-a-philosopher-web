@@ -41,7 +41,7 @@ export default function Home() {
   // Hero slides: free thinkers whose paintings hold up full screen.
   const slides: HeroSlide[] = ['socrates', 'plato', 'marcus-aurelius', 'nietzsche', 'epictetus'].map((id) => {
     const pr = profile(id)!;
-    return { id, name: ORDERED.find((p) => p.id === id)!.short, art: `/art/${pr.art}.jpg`, credit: pr.artCredit ?? '', pos: id === 'nietzsche' || id === 'epictetus' ? '50% 28%' : undefined };
+    return { id, name: ORDERED.find((p) => p.id === id)!.short, art: `/art/hero/${pr.art}.jpg`, credit: pr.artCredit ?? '', pos: id === 'nietzsche' || id === 'epictetus' ? '50% 28%' : undefined };
   });
 
   return (

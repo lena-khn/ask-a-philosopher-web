@@ -13,12 +13,23 @@
   height: 100%;
   object-fit: cover;
   object-position: var(--pos, 50% 40%);
-  transform: translate3d(calc(var(--mx) * -20px), calc(var(--my) * -12px), 0) scale(1.04);
+  transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -9px), 0) scale(1.02);
   transition: transform 1.4s var(--ease);
 }
 .hx-paint.on img { animation: hxKen 9s ease-out both; }
+/* Fine film grain over the paintings: hides softness in the upscaled scans. */
+.hx-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 @keyframes hxWipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes hxKen { from { scale: 1.14; } to { scale: 1; } }
+@keyframes hxKen { from { scale: 1.07; } to { scale: 1; } }
 .hx-grade {
   position: absolute;
   inset: 0;
