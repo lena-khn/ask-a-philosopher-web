@@ -1,6 +1,6 @@
 /* Ask a Philosopher — brand system. Tokens mirror the app (src/theme/tokens.ts, Figma AaP/ styles). */
 :root {
-  --bg: #0e0e0e;
+  --bg: #080808;
   --card: #1c1c1c;
   --raised: #201f1f;
   --sheet: #1a1a1a;
@@ -191,7 +191,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .badge.free { background: rgba(120, 190, 130, 0.12); color: var(--online); }
 
 .card {
-  background: linear-gradient(135deg, #0e0e0e 0%, #181818 48%, #0f0f0f 100%);
+  background: linear-gradient(135deg, #080808 0%, #141414 48%, #0b0b0b 100%);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.06);
@@ -227,7 +227,7 @@ label.field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; 
 /* ───── Header ───── */
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: transform 0.6s var(--ease), background-color 0.4s; }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
-.site-header.scrolled { background: rgba(14, 14, 14, 0.72); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid rgba(49, 49, 49, 0.6); }
+.site-header.scrolled { background: rgba(8, 8, 8, 0.72); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid rgba(49, 49, 49, 0.6); }
 .site-header.hidden { transform: translateY(-100%); }
 .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 21px; letter-spacing: 0.01em; position: relative; z-index: 2; }
 .logo-mark { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(214, 170, 90, 0.5); color: var(--gold); transition: transform 0.8s var(--ease); }

@@ -1,16 +1,16 @@
 import Link from 'next/link';
 
-import BookCover from '@/components/BookCover';
 import ChatDemo from '@/components/home/ChatDemo';
 import Features from '@/components/home/Features';
 import Hero, { type HeroSlide } from '@/components/home/Hero';
 import QuoteScrub from '@/components/home/QuoteScrub';
 import Showcase, { type ShowcaseItem } from '@/components/home/Showcase';
 import { IconArrow, IconCheck } from '@/components/Icons';
+import BookRing, { type RingBook } from '@/components/home/BookRing';
 import Marquee from '@/components/Marquee';
 import Orbit from '@/components/Orbit';
 import { Split } from '@/components/Split';
-import { BOOKS, DAILY, ORDERED, PHILOSOPHERS, STATS, booksBy, portrait, profile } from '@/lib/data';
+import { BOOKS, DAILY, ORDERED, PHILOSOPHERS, STATS, booksBy, philosopher, portrait, profile, shortTitle } from '@/lib/data';
 import { FREE_FEATURES, PREMIUM_FEATURES, PRICES } from '@/lib/pricing';
 
 export default function Home() {
@@ -26,9 +26,18 @@ export default function Home() {
       .sort((a, b) => Number(b.bundled) - Number(a.bundled)),
   }));
   // Covers with paintings make the strongest shelf.
-  const shelf = BOOKS.filter((b) => b.language === 'en' && b.cover.image);
-  const rowA = shelf.filter((_, i) => i % 2 === 0).slice(0, 14);
-  const rowB = shelf.filter((_, i) => i % 2 === 1).slice(0, 14);
+  // One book per painting, bundled books first, for the turning ring.
+  const seen = new Set<string>();
+  const byAuthor = new Map<string, number>();
+  const ring: RingBook[] = BOOKS.filter((b) => b.language === 'en' && b.cover.image)
+    .sort((a, b) => Number(b.bundled) - Number(a.bundled))
+    .filter((b) => !seen.has(b.cover.image!) && seen.add(b.cover.image!))
+    // Mix the authors: each one's first book, then their second, and so on.
+    .map((b) => ({ b, k: byAuthor.set(b.author, (byAuthor.get(b.author) ?? 0) + 1).get(b.author)! }))
+    .sort((x, y) => x.k - y.k)
+    .map(({ b }) => b)
+    .slice(0, 16)
+    .map((b) => ({ id: b.id, title: shortTitle(b.title), author: philosopher(b.author)?.short ?? b.author, art: b.cover.image! }));
   // Hero slides: free thinkers whose paintings hold up full screen.
   const slides: HeroSlide[] = ['socrates', 'plato', 'marcus-aurelius', 'nietzsche', 'epictetus'].map((id) => {
     const pr = profile(id)!;
@@ -185,34 +194,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Library shelf */}
-      <section className="section" style={{ overflow: 'hidden' }}>
-        <div className="container features-head">
-          <div>
-            <span className="eyebrow" data-reveal="fade">
-              The library
-            </span>
-            <Split as="h2" className="h2" text="Their books, *beautifully* bound." />
-          </div>
-          <Link href="/library" className="btn btn-ghost" data-reveal="fade">
+      {/* Library: books on a turning ring (Voyager2 reference) */}
+      <section className="section ring-section">
+        <div className="container ring-head">
+          <span className="eyebrow" data-reveal="fade">
+            The library
+          </span>
+          <Split as="h2" className="h2" text="Their books, *beautifully* bound." />
+        </div>
+        <BookRing books={ring} />
+        <div className="container ring-foot" data-reveal="fade">
+          <span className="small muted">Drag to turn · tap a book to open it</span>
+          <Link href="/library" className="btn btn-ghost">
             Browse all {STATS.books} books <IconArrow />
           </Link>
-        </div>
-        <div className="shelf">
-          <Marquee speed={70} gap={26}>
-            {rowA.map((b) => (
-              <Link key={b.id} href={`/library/${b.id}`} className="cover-link" aria-label={b.title}>
-                <BookCover book={b} />
-              </Link>
-            ))}
-          </Marquee>
-          <Marquee speed={80} gap={26} reverse>
-            {rowB.map((b) => (
-              <Link key={b.id} href={`/library/${b.id}`} className="cover-link" aria-label={b.title}>
-                <BookCover book={b} />
-              </Link>
-            ))}
-          </Marquee>
         </div>
       </section>
 
