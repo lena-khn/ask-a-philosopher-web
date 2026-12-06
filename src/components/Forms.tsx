@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import { IconArrow } from './Icons';
 
@@ -87,7 +87,8 @@ export function ContactForm() {
 }
 
 /** One-line waitlist form for the home page: email and a join button in one pill, consent below. */
-export function WaitlistInline() {
+export function WaitlistInline({ note = 'Email me once when it launches.' }: { note?: string }) {
+  const id = useId();
   const [state, setState] = useState<State>({ kind: 'idle' });
   if (state.kind === 'ok')
     return (
@@ -107,18 +108,18 @@ export function WaitlistInline() {
     >
       <Honeypot />
       <div className="wl-pill">
-        <label className="sr-only" htmlFor="wl-email">
+        <label className="sr-only" htmlFor={id}>
           Email
         </label>
-        <input id="wl-email" name="email" type="email" required autoComplete="email" placeholder="Enter your email" />
+        <input id={id} name="email" type="email" required autoComplete="email" placeholder="Enter your email" />
         <button type="submit" disabled={state.kind === 'sending'}>
           {state.kind === 'sending' ? 'Joining…' : 'Join waitlist'}
         </button>
       </div>
       <label className="wl-consent">
-        <input type="checkbox" name="consent" required aria-label="Email me once when it launches" />
+        <input type="checkbox" name="consent" required aria-label={note} />
         <span>
-          Email me once when it launches. <Link href="/privacy">Privacy Policy</Link>
+          {note} <Link href="/privacy">Privacy Policy</Link>
         </span>
       </label>
       {state.kind === 'err' && (
