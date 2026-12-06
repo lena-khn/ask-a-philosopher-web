@@ -15,6 +15,13 @@ import { Split } from '@/components/Split';
 import { BOOKS, DAILY, ORDERED, PHILOSOPHERS, STATS, booksBy, philosopher, portrait, profile, shortTitle } from '@/lib/data';
 import { FREE_FEATURES, PREMIUM_FEATURES, PRICES } from '@/lib/pricing';
 
+const GROUNDS = [
+  { c: 'quote-c', name: 'Direct quotation', text: 'Their exact words, with the book and chapter.' },
+  { c: 'doc-c', name: 'Documented teaching', text: 'What they are known to have taught, with a source.' },
+  { c: 'ai-c', name: 'AI interpretation', text: 'Marked clearly when the reply reasons beyond the text.' },
+  { c: 'unsure-c', name: 'Uncertain', text: 'Said plainly when the record is thin.' },
+];
+
 const HERO_ART: Record<string, { art: string; credit: string }> = {
   'marcus-aurelius': { art: 'horatii', credit: 'Jacques-Louis David, Oath of the Horatii, 1784' },
 };
@@ -23,7 +30,6 @@ export default function Home() {
   const free = ORDERED.filter((p) => p.free);
   const marcus = DAILY.find((d) => d.cite.startsWith('Meditations II.1'))!;
   const epictetus = DAILY.find((d) => d.cite.startsWith('Enchiridion'))!;
-  const nietzsche = DAILY.find((d) => d.authorId === 'nietzsche')!;
   const showcase: ShowcaseItem[] = free.map((p) => ({
     p,
     art: profile(p.id)?.art,
@@ -70,58 +76,43 @@ export default function Home() {
       {/* Not an AI wrapper: the app itself, on a classical stage */}
       <section className="section" id="grounded">
         <div className="container">
-          <div className="app-panel" data-reveal="scale">
-            <div className="app-bg" aria-hidden="true">
-              <img src="/art/apotheosis-homer.jpg" alt="" loading="lazy" data-zoom="" />
-            </div>
-            <div className="app-head">
-              <div>
-                <span className="sc-index">
-                  <b>✦</b>
-                  <i />
-                  Not another chatbot
-                </span>
-                <Split as="h2" className="app-title" text="Every answer, grounded in what they actually wrote." />
-              </div>
-              <ul className="app-legend" data-stagger="">
-                <li>
-                  <i className="quote-c" /> Direct quotation
-                </li>
-                <li>
-                  <i className="doc-c" /> Documented teaching
-                </li>
-                <li>
-                  <i className="ai-c" /> AI interpretation
-                </li>
-                <li>
-                  <i className="unsure-c" /> Uncertain
-                </li>
+          <div className="gr" data-reveal="scale">
+            <div className="gr-text">
+              <span className="gr-eyebrow" data-reveal="fade">
+                <b>✦</b> Our promise
+              </span>
+              <h2 className="gr-title" data-reveal="up">
+                Every answer, grounded <span>in what they actually wrote.</span>
+              </h2>
+              <p className="gr-lede" data-reveal="up">
+                Not a chatbot in a toga. Each reply is built from the thinker’s own books, and every line tells you where it came from.
+              </p>
+              <ul className="gr-list" data-stagger="">
+                {GROUNDS.map((g) => (
+                  <li key={g.name}>
+                    <i className={g.c} />
+                    <div>
+                      <b>{g.name}</b>
+                      <span>{g.text}</span>
+                    </div>
+                  </li>
+                ))}
               </ul>
+              <Link href="/download" className="hx-oval gr-cta" data-reveal="fade">
+                Join the waitlist
+              </Link>
             </div>
-            <div className="app-stage">
-              <div className="app-ph-wrap l">
-                <div data-speed="-0.25">
-                  <Iphone className="app-ph" label="The reader in the app">
-                    <ReaderScreen book="The Enchiridion" section={epictetus.cite.split(' · ')[0]} quote={epictetus.quote} author="Epictetus" />
-                  </Iphone>
-                </div>
-              </div>
-              <div className="app-ph-wrap m">
-                <div data-speed="-0.12">
-                  <Iphone className="app-ph" label="A chat with Marcus Aurelius in the app">
-                    <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
-                  </Iphone>
-                </div>
-              </div>
-              <div className="app-ph-wrap r">
-                <div data-speed="-0.25">
-                  <Iphone className="app-ph" label="Today’s passage in the app">
-                    <DailyScreen quote={nietzsche.quote} cite={nietzsche.cite} question={nietzsche.question} portrait={portrait('nietzsche')} name="Nietzsche" />
-                  </Iphone>
-                </div>
+            <div className="gr-media">
+              <img src="/art/rembrandt-aristotle.jpg" alt="" loading="lazy" data-zoom="" />
+              <span className="credit gr-credit">Rembrandt, Aristotle with a Bust of Homer, 1653</span>
+            </div>
+            <div className="gr-phone">
+              <div data-speed="-0.12">
+                <Iphone label="A chat with Marcus Aurelius in the app">
+                  <ChatDemo quote={marcus.quote} cite={marcus.cite} portrait={portrait('marcus-aurelius')} />
+                </Iphone>
               </div>
             </div>
-            <span className="credit app-credit">Ingres, The Apotheosis of Homer, 1827</span>
           </div>
         </div>
       </section>

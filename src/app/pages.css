@@ -140,46 +140,40 @@
 .ai-c { background: #c5c5c5; }
 .unsure-c { background: var(--danger); }
 
-/* App section: one classical panel, phones rising from its lower edge */
-.app-panel { --main: clamp(250px, 21vw, 300px); position: relative; border-radius: 28px; overflow: hidden; overflow: clip; isolation: isolate; background: #0c0c0c; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
-.app-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.app-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(0.66) saturate(1.05) contrast(1.05); }
-.app-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(220, 192, 142, 0.16), transparent 70%), linear-gradient(180deg, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.4) 40%, rgba(8, 8, 8, 0.15) 70%, rgba(8, 8, 8, 0.55) 100%); }
-.app-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: clamp(32px, 5vw, 72px) clamp(24px, 5vw, 72px) 0; }
-.app-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(36px, 4.6vw, 72px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  max-width: 13ch;
-  margin: 20px 0 0;
-  color: #f4eee4;
+/* Grounded (owner refs: Flowdesk split, Grotto medallion, "What makes us unique"):
+   text on the left, a painting on the right, one iPhone sitting on the seam between them. */
+.gr { --pw: clamp(240px, 19vw, 280px); position: relative; display: grid; grid-template-columns: 56% 44%; min-height: calc(var(--pw) * 2.155 + 130px); border-radius: 28px; overflow: hidden; overflow: clip; isolation: isolate; background: linear-gradient(135deg, #14120f 0%, #0d0c0b 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.gr-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(40px, 5vw, 76px); padding-right: calc(var(--pw) * 0.5 + clamp(32px, 4vw, 60px)); }
+.gr-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-2); }
+.gr-eyebrow b { color: var(--gold); font-weight: 400; }
+.gr-title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.3vw, 52px); line-height: 1.08; letter-spacing: -0.02em; color: #f4eee4; margin: 22px 0 0; max-width: 16ch; }
+.gr-title span { color: #8f897f; }
+.gr-lede { font-size: 15px; line-height: 1.65; color: var(--text-2); max-width: 44ch; margin: 22px 0 0; }
+.gr-list { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; width: 100%; }
+.gr-list li { display: flex; gap: 12px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.gr-list i { flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; }
+.gr-list b { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
+.gr-list span { display: block; font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+.gr-cta { margin-top: 30px; }
+.gr-media { position: relative; overflow: hidden; }
+.gr-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.gr-media::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #0f0e0c 0%, rgba(15, 14, 12, 0.35) 22%, rgba(15, 14, 12, 0) 45%), linear-gradient(0deg, rgba(8, 8, 8, 0.55), rgba(8, 8, 8, 0) 30%); }
+.gr-credit { position: absolute; right: 20px; bottom: 16px; z-index: 2; }
+.gr-phone { position: absolute; z-index: 3; left: 56%; top: 50%; translate: -50% -50%; }
+.gr-phone .iphone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 0 0 2px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.9), 0 50px 90px -30px rgba(0, 0, 0, 0.95), 0 0 140px -30px rgba(220, 192, 142, 0.3); }
+@media (max-width: 1100px) {
+  .gr { grid-template-columns: 60% 40%; }
+  .gr-phone { left: 60%; }
+  .gr-list { grid-template-columns: 1fr; }
 }
-.app-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; flex: none; }
-.app-legend li { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-2); padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); min-width: 210px; }
-.app-legend li:last-child { border-bottom: 0; padding-bottom: 0; }
-.app-legend i { width: 7px; height: 7px; border-radius: 50%; }
-.app-stage { position: relative; height: calc(var(--main) * 1.62); margin-top: clamp(30px, 4vw, 56px); }
-.app-ph-wrap { position: absolute; left: 50%; top: 0; }
-.app-ph-wrap.m { --pw: var(--main); translate: -50% 0; z-index: 3; }
-.app-ph-wrap.l, .app-ph-wrap.r { --pw: calc(var(--main) * 0.9); z-index: 2; top: calc(var(--main) * 0.22); }
-.app-ph-wrap.l { translate: calc(-50% - var(--main) * 1.08) 0; }
-.app-ph-wrap.r { translate: calc(-50% + var(--main) * 1.08) 0; }
-.app-ph-wrap.l .iphone, .app-ph-wrap.r .iphone { filter: brightness(0.92); }
-.app-credit { position: absolute; right: 22px; bottom: 16px; z-index: 4; }
-@media (max-width: 900px) {
-  .app-head { flex-direction: column; align-items: flex-start; gap: 26px; }
-  .app-legend { grid-template-columns: 1fr 1fr; gap: 10px 20px; width: 100%; }
-  .app-legend li { min-width: 0; border-bottom: 0; padding-bottom: 0; }
-  .app-panel { --main: clamp(230px, 34vw, 280px); }
-  .app-ph-wrap.l { translate: calc(-50% - var(--main) * 0.86) 0; }
-  .app-ph-wrap.r { translate: calc(-50% + var(--main) * 0.86) 0; }
-}
-@media (max-width: 640px) {
-  .app-panel { --main: min(70vw, 270px); border-radius: 22px; }
-  .app-ph-wrap.l, .app-ph-wrap.r { display: none; }
-  .app-credit { display: none; }
+@media (max-width: 860px) {
+  .gr { --pw: min(60vw, 240px); display: flex; flex-direction: column; min-height: 0; border-radius: 22px; }
+  .gr-media { order: 1; height: clamp(420px, 112vw, 560px); }
+  .gr-media::before { background: linear-gradient(0deg, #0f0e0c 0%, rgba(15, 14, 12, 0) 55%); }
+  .gr-credit { top: 14px; bottom: auto; right: 16px; }
+  .gr-phone { order: 2; position: relative; left: auto; top: auto; translate: none; align-self: center; margin-top: calc(var(--pw) * -0.72); }
+  .gr-text { order: 3; padding: 40px 24px 44px; }
+  .gr-list { grid-template-columns: 1fr; }
 }
 
 /* iPhone frame */
