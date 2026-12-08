@@ -10,10 +10,10 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="4 December 2026"
+      updated="8 December 2026"
       intro={
         <p>
-          In short: the philosophers are AI interpretations, not the real people; quotations come from public-domain translations; you keep ownership of what you write; and younger readers should use the app with a parent or guardian.
+          In short: the philosophers are AI interpretations, not the real people; quotations come from public-domain translations; you keep ownership of what you write; and anyone under 16 in the EU needs a parent’s or guardian’s agreement.
         </p>
       }
       sections={[
@@ -22,7 +22,7 @@ export default function TermsPage() {
           title: 'The agreement',
           body: (
             <p>
-              These terms are between you and <strong>[operator’s legal name — to be added]</strong>. By creating an account or using the app or this website, you accept them. If you don’t agree, please don’t use the service.
+              These terms are between you and Ask a Philosopher (contact: askaphilosopher.app@gmail.com). By creating an account or using the app or this website, you accept them. If you don’t agree, please don’t use the service.
             </p>
           ),
         },
@@ -46,7 +46,7 @@ export default function TermsPage() {
           body: (
             <ul>
               <li>Keep your sign-in details safe; you are responsible for activity on your account.</li>
-              <li>Younger readers should use the app with a parent or guardian. [Age rules — to be confirmed in legal review.]</li>
+              <li>There is no minimum age. If you are under 16 and live in the European Union (or under the age of digital consent where you live), a parent or guardian must agree to these terms for you.</li>
               <li>You can delete your account at any time in Settings → Your data.</li>
             </ul>
           ),
@@ -87,7 +87,7 @@ export default function TermsPage() {
         {
           id: 'liability',
           title: 'Liability',
-          body: <p>The service is provided “as is”. To the extent the law allows, we are not liable for indirect losses or for decisions you make based on AI answers. Nothing in these terms limits rights you have under consumer law. [To be completed in legal review.]</p>,
+          body: <p>The service is provided “as is”. To the extent the law allows, we are not liable for indirect losses or for decisions you make based on AI answers. Nothing in these terms limits rights you have under the consumer law of the country where you live.</p>,
         },
         {
           id: 'end',
@@ -99,7 +99,7 @@ export default function TermsPage() {
           title: 'Governing law and contact',
           body: (
             <p>
-              These terms are governed by the law of <strong>[country — to be added]</strong>. Questions? Use the <Link href="/contact">contact page</Link>.
+              If you live in the EU, the UK or another country whose consumer law protects you, that law applies and you can bring a claim in your local courts. Questions? Email askaphilosopher.app@gmail.com or use the <Link href="/contact">contact page</Link>.
             </p>
           ),
         },
