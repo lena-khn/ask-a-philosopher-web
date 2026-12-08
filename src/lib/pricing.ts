@@ -6,7 +6,7 @@ export const FREE_FEATURES = [
   '10 philosophers: Socrates, Plato, Aristotle, Marcus Aurelius, Seneca, Epictetus, Nietzsche, Buddha, Ibn Sina and Alexander',
   '10 chat messages a day',
   '5 AI book explanations a day',
-  '1 Socratic Mentor session, 1 Debate and 1 Symposium a day',
+  '1 Mentor or Debate session and 1 Symposium a day',
   'Daily passage, Notebook and citations on every answer',
 ];
 
@@ -22,8 +22,7 @@ export const COMPARE: [string, string, string][] = [
   ['Philosophers', '10', 'All 30'],
   ['Chat messages', '10 a day', 'Unlimited'],
   ['AI book explanations', '5 a day', 'Unlimited'],
-  ['Socratic Mentor', '1 a day', 'Unlimited'],
-  ['Debates', '1 a day', 'Unlimited'],
+  ['Mentor or Debate', '1 a day', 'Unlimited'],
   ['Symposiums', '1 a day', 'Unlimited'],
   ['Sources & citations', 'Yes', 'Yes'],
   ['Daily passage & Notebook', 'Yes', 'Yes'],
